@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>ThinkBridge · A Thinking Seminar</title>
+<meta name="description" content="An English-only thinking seminar for adult learners (A2–C1). Read a real dilemma, take a stance, build your argument, and meet the question that pushes you one layer deeper.">
+<meta name="theme-color" content="#FAF8F4">
+<meta property="og:title" content="ThinkBridge · A Thinking Seminar">
+<meta property="og:description" content="An English-only thinking seminar for adult learners. Read. Take a stance. Build an argument. Think again.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FAF8F4'/%3E%3Cpath d='M5 23c0-7 5-11.5 11-11.5S27 16 27 23' fill='none' stroke='%232D5A4C' stroke-width='2.2'/%3E%3Cpath d='M4 23h24' stroke='%2316233F' stroke-width='2.2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ThinkBridge — warm editorial seminar notebook
+   ============================================================ */
+:root{
+  --paper:#FAF8F4;
+  --paper-2:#F3EFE7;
+  --card:#FFFDF9;
+  --ink:#16233F;
+  --ink-2:#46536B;
+  --ink-3:#7C879C;
+  --forest:#2D5A4C;
+  --forest-2:#22483C;
+  --forest-tint:#EDF2EE;
+  --clay:#9C5B33;
+  --rule:#E4DDCF;
+  --rule-strong:#CFC6B4;
+  --serif:"Fraunces","Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --shadow:0 18px 50px -24px rgba(22,35,63,.35);
+  --focus:0 0 0 4px rgba(45,90,76,.18);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  background-image:linear-gradient(180deg,rgba(45,90,76,.035),rgba(45,90,76,0) 320px);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.68;
+  letter-spacing:.002em;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+::selection{background:rgba(45,90,76,.16)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.14;margin:0;text-wrap:balance}
+p{margin:0 0 1em}
+p:last-child{margin-bottom:0}
+a{color:inherit}
+button{font-family:inherit}
+svg{display:block}
+:focus-visible{outline:2px solid var(--forest);outline-offset:3px;border-radius:2px}
+
+/* ---------- shell ---------- */
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:100;background:var(--ink);color:#fff;
+  padding:12px 16px;border-radius:0 0 3px 0;font-size:14px
+}
+.skip:focus{left:0}
+.wrap{width:100%;max-width:1060px;margin:0 auto;padding:0 24px}
+@media (max-width:420px){.wrap{padding:0 18px}}
+@media (max-width:400px){.kicker{font-size:10px;letter-spacing:.13em}}
+
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(250,248,244,.93);
+  -webkit-backdrop-filter:saturate(1.1) blur(10px);
+  backdrop-filter:saturate(1.1) blur(10px);
+  border-bottom:1px solid var(--rule);
+}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px}
+.brand{
+  display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+  font-family:var(--serif);font-size:20px;letter-spacing:-.01em;color:var(--ink);
+  padding:8px 4px;margin-left:-4px;border-radius:3px;
+}
+.brand svg{width:23px;height:23px;flex:none}
+.brand .mark-dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--forest);margin-left:8px;vertical-align:baseline;transform:translateY(-1px)}
+.topbar-side{display:flex;align-items:center;gap:6px}
+.topbar-note{
+  font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);
+  margin-right:10px
+}
+@media (max-width:640px){.topbar-note{display:none}}
+.icon-btn{
+  appearance:none;background:transparent;border:1px solid transparent;border-radius:3px;
+  width:46px;height:46px;display:grid;place-items:center;color:var(--ink-2);cursor:pointer;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.icon-btn:hover{background:var(--paper-2);color:var(--ink);border-color:var(--rule)}
+.icon-btn svg{width:20px;height:20px}
+
+.page{padding:36px 0 72px}
+@media (max-width:640px){.page{padding:26px 0 56px}}
+
+/* ---------- type helpers ---------- */
+.kicker{
+  font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--forest);margin:0 0 14px;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.kicker::before{content:"";width:20px;height:1px;background:currentColor;flex:none;opacity:.8}
+.kicker.plain::before{display:none}
+.lede{font-size:17.5px;line-height:1.66;color:var(--ink-2);max-width:56ch}
+.fine{font-size:13px;line-height:1.6;color:var(--ink-3)}
+.muted{color:var(--ink-3)}
+
+/* ---------- hero ---------- */
+.hero{padding-top:10px}
+.hero h1{
+  font-size:clamp(38px,7.4vw,66px);
+  line-height:1.02;letter-spacing:-.026em;font-weight:400;margin:0 0 20px;
+}
+.hero h1 em{font-style:italic;color:var(--forest)}
+.hero .lede{font-size:clamp(16.5px,2.1vw,18.5px);max-width:46ch}
+
+.letter{
+  margin:40px 0 0;padding:22px 0 0;border-top:1px solid var(--rule);max-width:64ch;
+}
+.letter p{font-family:var(--serif);font-size:clamp(17px,2.2vw,19.5px);line-height:1.66;color:var(--ink)}
+.letter .sign{
+  font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-3);margin-top:14px;
+}
+@media (min-width:860px){
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:start}
+  .hero-grid .letter{margin-top:6px}
+}
+
+/* ---------- rooms / tracks ---------- */
+.rooms{margin-top:46px;border-top:1px solid var(--rule)}
+.room{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;
+  align-items:center;padding:20px 14px;margin:0 -14px;
+  border-bottom:1px solid var(--rule);text-decoration:none;color:inherit;
+  border-radius:2px;transition:background .18s ease;
+}
+.room:hover,.room:focus-visible{background:rgba(45,90,76,.045)}
+.room-num{font-family:var(--serif);font-size:26px;font-weight:300;color:var(--rule-strong);line-height:1;align-self:start;padding-top:4px}
+.room-name{display:block;font-family:var(--serif);font-size:clamp(20px,2.8vw,24px);line-height:1.2;letter-spacing:-.01em}
+.room-grades{display:block;font-size:12.5px;letter-spacing:.01em;color:var(--ink-3);margin-top:5px}
+.room-line{display:block;font-size:15px;line-height:1.55;color:var(--ink-2);margin-top:7px;max-width:50ch}
+.room-end{display:flex;align-items:center;gap:16px;color:var(--forest)}
+.room-end svg{width:20px;height:20px;transition:transform .2s ease}
+.room:hover .room-end svg{transform:translateX(4px)}
+.dots{display:none;gap:5px}
+@media (min-width:560px){.dots{display:inline-flex}}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--rule-strong)}
+.dot.on{background:var(--forest)}
+
+/* ---------- how it works ---------- */
+.how{
+  margin-top:44px;padding-top:20px;border-top:1px solid var(--rule);
+  display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));
+}
+@media (min-width:760px){.how{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}}
+.how-item{display:block}
+.how-item .n{font-family:var(--serif);font-size:13px;color:var(--clay);letter-spacing:.04em}
+.how-item .t{display:block;font-size:14.5px;font-weight:600;margin-top:2px;letter-spacing:.005em}
+.how-item .d{display:block;font-size:13px;color:var(--ink-3);line-height:1.55;margin-top:3px}
+
+/* ---------- track page ---------- */
+.track-head{padding-top:6px}
+.track-head h1{font-size:clamp(32px,5.6vw,46px);margin-bottom:14px}
+.track-brief{font-size:16.5px;color:var(--ink-2);max-width:60ch;line-height:1.68}
+.track-meta{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:22px 0 6px;
+  font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)
+}
+.back{
+  display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-2);
+  text-decoration:none;min-height:44px;margin-bottom:8px;padding:4px 0;
+}
+.back:hover{color:var(--ink)}
+.back svg{width:16px;height:16px}
+
+.inquiries{border-top:1px solid var(--rule);margin-top:18px}
+.inq{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;
+  padding:18px 14px;margin:0 -14px;border-bottom:1px solid var(--rule);
+  text-decoration:none;color:inherit;border-radius:2px;min-height:84px;
+  transition:background .18s ease;
+}
+.inq:hover,.inq:focus-visible{background:rgba(45,90,76,.045)}
+.inq-num{font-family:var(--serif);font-size:20px;font-weight:300;color:var(--rule-strong);line-height:1;width:24px;align-self:start;padding-top:6px}
+.inq-title{display:block;font-family:var(--serif);font-size:19px;line-height:1.3;letter-spacing:-.005em}
+.inq-q{display:block;font-size:14px;color:var(--ink-3);line-height:1.5;margin-top:4px;max-width:60ch}
+.inq-state{
+  font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap
+}
+.inq-state.done{color:var(--forest)}
+.inq-state svg{width:14px;height:14px}
+.inq-state .empty{width:14px;height:14px;border:1px solid var(--rule-strong);border-radius:50%}
+
+/* ---------- lesson ---------- */
+.lesson{max-width:740px;margin:0 auto}
+.lesson-head h1{font-size:clamp(30px,5.4vw,44px);line-height:1.08;margin-bottom:14px}
+.big-q{
+  font-family:var(--serif);font-size:clamp(17px,2.4vw,20px);line-height:1.5;color:var(--forest-2);
+  border-left:2px solid var(--forest);padding-left:16px;margin:16px 0 30px;max-width:60ch;
+}
+
+.stepper{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:0 0 30px;
+}
+.step{
+  appearance:none;background:none;border:0;border-left:1px solid var(--rule);
+  padding:10px 4px;min-height:50px;display:flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--sans);font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink-3);cursor:pointer;transition:color .15s ease,background .15s ease;
+}
+.step:first-child{border-left:0}
+.step .n{
+  width:21px;height:21px;border:1px solid var(--rule-strong);border-radius:50%;
+  display:grid;place-items:center;font-size:10.5px;letter-spacing:0;flex:none;
+  transition:all .15s ease;
+}
+.step[aria-current="step"]{color:var(--ink);font-weight:600;background:rgba(45,90,76,.04)}
+.step[aria-current="step"] .n{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.step[data-state="done"]{color:var(--forest)}
+.step[data-state="done"] .n{background:var(--forest);border-color:var(--forest);color:#fff}
+.step[data-state="locked"]{cursor:default;opacity:.5}
+.step .lbl{display:inline}
+@media (max-width:429px){.step{font-size:9.5px;letter-spacing:.04em;gap:6px;padding:10px 2px}.step .n{width:19px;height:19px;font-size:10px}}
+.step:disabled{opacity:.45}
+
+.step-body{animation:rise .34s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .step-body{animation:none}
+  html{scroll-behavior:auto}
+  *{transition-duration:.01ms !important}
+}
+.step-title{font-size:clamp(24px,3.6vw,31px);margin-bottom:10px}
+.step-sub{font-size:15.5px;color:var(--ink-2);line-height:1.66;max-width:58ch;margin-bottom:22px}
+
+/* read aloud */
+.readbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.readhint{font-size:12.5px;color:var(--ink-3);line-height:1.5;max-width:34ch}
+.listen.is-speaking{background:var(--forest-tint);border-color:var(--forest);color:var(--forest-2)}
+
+/* scene */
+.scene{max-width:64ch;margin-bottom:30px}
+.scene p{font-size:16.5px;line-height:1.72;color:var(--ink);margin-bottom:1.05em}
+.scene-q{
+  font-family:var(--serif);font-size:clamp(17px,2.3vw,19.5px);line-height:1.55;
+  color:var(--ink);margin-top:24px;padding-top:18px;border-top:1px solid var(--rule);
+}
+
+/* buttons */
+.btn{
+  appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:52px;padding:13px 22px;border-radius:3px;border:1px solid transparent;
+  font-family:var(--sans);font-size:15.5px;font-weight:500;line-height:1.3;letter-spacing:.005em;
+  cursor:pointer;text-decoration:none;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .12s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--forest);color:#FBF9F4;font-weight:600;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.btn-primary:hover{background:var(--forest-2)}
+.btn-primary:disabled{background:var(--rule-strong);color:#fff;cursor:not-allowed;transform:none}
+.btn-ghost{background:transparent;border-color:var(--rule-strong);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);background:rgba(255,253,249,.9)}
+.btn-quiet{
+  background:none;border:0;color:var(--forest);padding:10px 2px;min-height:44px;
+  text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;
+  font-size:14.5px;font-weight:500;
+}
+.btn-quiet:hover{color:var(--forest-2)}
+.btn-sm{min-height:44px;padding:9px 15px;font-size:14px}
+.btn-block{width:100%}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.is-speaking{background:var(--forest-tint);border-color:var(--forest);color:var(--forest-2)}
+main h1:focus,.step-body h2:focus,.model:focus{outline:none}
+.step-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:32px}
+.step-actions .spacer{flex:1}
+
+/* stances */
+.stances{display:grid;gap:10px;margin-bottom:26px}
+.stance{
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;
+  width:100%;text-align:left;background:var(--card);border:1px solid var(--rule);
+  border-radius:3px;padding:15px 16px;min-height:70px;cursor:pointer;font-family:inherit;
+  color:inherit;transition:border-color .16s ease,background .16s ease,box-shadow .16s ease;
+}
+.stance:hover{border-color:var(--rule-strong)}
+.stance .mark{
+  width:19px;height:19px;border-radius:50%;border:1.5px solid var(--rule-strong);
+  margin-top:4px;flex:none;position:relative;transition:border-color .16s ease;
+}
+.stance[aria-checked="true"]{border-color:var(--forest);background:var(--forest-tint);box-shadow:inset 0 0 0 1px var(--forest)}
+.stance[aria-checked="true"] .mark{border-color:var(--forest);border-width:6px}
+.stance-label{display:block;font-size:15.5px;line-height:1.5;font-weight:500;letter-spacing:.003em}
+.stance-note{display:block;font-size:13.5px;line-height:1.55;color:var(--ink-2);margin-top:4px;font-weight:400}
+
+/* fields */
+.field{display:block;margin-top:22px}
+.field-label{
+  display:block;font-size:11.5px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:8px;
+}
+.field-help{display:block;font-size:13px;color:var(--ink-3);margin-top:7px;line-height:1.5}
+.input{
+  width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--rule);
+  border-radius:3px;background:var(--card);color:var(--ink);font-family:inherit;font-size:16px;
+  line-height:1.5;transition:border-color .16s ease,box-shadow .16s ease;
+}
+.input:focus{outline:none;border-color:var(--forest);box-shadow:var(--focus)}
+.input::placeholder{color:#9AA3B4}
+
+/* stance echo */
+.echo-line{
+  display:block;font-size:14px;color:var(--ink-2);padding:14px 0 0;margin-bottom:22px;border-top:1px solid var(--rule);
+}
+.echo-line strong{color:var(--ink);font-weight:600}
+.echo-line .btn-quiet{display:inline;min-height:0;padding:0 0 0 4px;font-size:13px;vertical-align:baseline}
+
+/* frames */
+.frames{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.frames-box{border:1px solid var(--rule);border-radius:3px;background:rgba(255,253,249,.6);margin:0 0 16px}
+.frames-box>summary{
+  cursor:pointer;list-style:none;padding:14px 16px;min-height:52px;display:flex;align-items:center;gap:10px;
+  font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);
+}
+.frames-box>summary::-webkit-details-marker{display:none}
+.frames-box>summary::after{
+  content:"";margin-left:auto;width:7px;height:7px;flex:none;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg);transition:transform .2s ease;
+}
+.frames-box[open]>summary::after{transform:rotate(-135deg)}
+.frames-box[open]>summary{border-bottom:1px solid var(--rule)}
+.frames-box .frames{padding:14px 16px 16px;margin:0}
+.frame{
+  appearance:none;background:transparent;border:1px dashed var(--rule-strong);border-radius:2px;
+  padding:9px 13px;min-height:44px;font-family:inherit;font-size:13.8px;line-height:1.4;
+  color:var(--ink-2);cursor:pointer;text-align:left;transition:all .15s ease;
+}
+.frame:hover{border-color:var(--forest);color:var(--forest-2);background:var(--forest-tint);border-style:solid}
+.frame:active{transform:translateY(1px)}
+.frames-label{font-size:11.5px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);margin-bottom:9px;display:block}
+
+.write{
+  width:100%;min-height:190px;padding:15px 16px;border:1px solid var(--rule);border-radius:3px;
+  background:var(--card);color:var(--ink);font-family:inherit;font-size:16.2px;line-height:1.72;
+  resize:vertical;transition:border-color .16s ease,box-shadow .16s ease;
+}
+.write:focus{outline:none;border-color:var(--forest);box-shadow:var(--focus)}
+.write::placeholder{color:#9AA3B4}
+.counts{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--ink-3)}
+.counts .target{text-align:right}
+
+/* rubric */
+.rubric{border:1px solid var(--rule);border-radius:3px;padding:14px 16px 8px;margin:26px 0 0;background:rgba(255,253,249,.6)}
+.rubric legend{
+  padding:0 8px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--forest);
+}
+.check{display:flex;align-items:center;gap:13px;min-height:50px;cursor:pointer;font-size:15px;color:var(--ink)}
+.check input{width:21px;height:21px;accent-color:var(--forest);flex:none;margin:0;cursor:pointer}
+.check span small{display:block;font-size:12.5px;color:var(--ink-3);line-height:1.45}
+
+/* reflection */
+.pushback-wrap{margin:6px 0 0}
+.pushback{
+  font-family:var(--serif);font-size:clamp(19px,2.7vw,24px);line-height:1.45;letter-spacing:-.008em;
+  color:var(--ink);border-left:2px solid var(--forest);padding:2px 0 2px 18px;margin:0 0 16px;max-width:54ch;
+}
+.tool-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+
+.echo{background:var(--paper-2);border-radius:3px;padding:16px 18px;margin:0 0 8px}
+.echo .lab{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:6px}
+.echo p{font-size:15.5px;line-height:1.68;white-space:pre-wrap;color:var(--ink)}
+.echo .echo-stance{font-size:13.5px;color:var(--ink-2);margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}
+
+.model{border:1px solid var(--rule);background:var(--card);border-radius:3px;padding:20px 20px 18px;margin:0 0 10px;box-shadow:0 1px 0 rgba(22,35,63,.03)}
+.model .lab{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);display:block;margin-bottom:10px}
+.model p{font-size:15.5px;line-height:1.74;color:var(--ink)}
+.model .note{font-size:13px;color:var(--ink-3);margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);line-height:1.55}
+
+.moves{margin:34px 0 0;padding:22px 0 0;border-top:1px solid var(--rule)}
+.moves h3{font-size:19px;margin-bottom:12px}
+.moves ul{list-style:none;margin:0;padding:0}
+.moves li{
+  font-size:15px;line-height:1.6;color:var(--ink);padding:10px 0 10px 26px;position:relative;
+  border-bottom:1px solid rgba(228,221,207,.7);
+}
+.moves li:last-child{border-bottom:0}
+.moves li::before{
+  content:"";position:absolute;left:2px;top:19px;width:9px;height:9px;
+  border-left:1.5px solid var(--forest);border-bottom:1.5px solid var(--forest);
+  transform:rotate(-45deg);
+}
+.extend{margin:26px 0 0}
+.extend h3{font-size:19px;margin-bottom:10px}
+.extend ol{margin:0;padding-left:20px}
+.extend li{font-size:15px;line-height:1.65;color:var(--ink-2);padding:6px 0}
+.extend li::marker{color:var(--clay);font-family:var(--serif)}
+
+/* AI teacher */
+.ai{margin:30px 0 0;border:1px solid var(--forest);border-radius:3px;padding:18px;background:var(--forest-tint)}
+.ai-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.ai-head h3{font-size:17px;font-family:var(--sans);font-weight:600;letter-spacing:0}
+.badge{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);border:1px solid rgba(45,90,76,.35);border-radius:2px;padding:3px 6px}
+.ai p.small{font-size:13.5px;color:var(--ink-2);line-height:1.6;margin-bottom:12px}
+.ai-out{margin-top:14px;font-size:15.5px;line-height:1.72;color:var(--ink);white-space:pre-wrap}
+.ai-out.empty{display:none}
+.ai-note{font-size:12px;color:var(--ink-3);margin-top:12px;line-height:1.5}
+.dots-loading{display:inline-flex;gap:4px;margin-left:6px}
+.dots-loading i{width:4px;height:4px;border-radius:50%;background:var(--forest);animation:pulse 1.1s infinite}
+.dots-loading i:nth-child(2){animation-delay:.15s}
+.dots-loading i:nth-child(3){animation-delay:.3s}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+
+/* lesson end */
+.endnav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:34px;padding-top:24px;border-top:1px solid var(--rule)}
+@media (max-width:639px){
+  .endnav{flex-direction:column-reverse;align-items:stretch;gap:10px}
+  .endnav .btn{width:100%}
+  .step-actions{justify-content:space-between;gap:10px}
+  .step-actions .spacer{display:none}
+}
+.record{font-size:12.5px;color:var(--ink-3);letter-spacing:.03em;margin-top:18px}
+.record strong{color:var(--forest);font-weight:600}
+
+/* footer */
+.site-foot{border-top:1px solid var(--rule);padding:26px 0 42px;margin-top:20px}
+.site-foot .in{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.site-foot p{font-size:12.5px;color:var(--ink-3);line-height:1.6;margin:0;max-width:46ch}
+.site-foot .brandline{font-family:var(--serif);font-size:15px;color:var(--ink-2);letter-spacing:.01em}
+.site-foot a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- drawer ---------- */
+.scrim{
+  position:fixed;inset:0;background:rgba(22,35,63,.34);z-index:60;
+  opacity:0;pointer-events:none;transition:opacity .25s ease;
+}
+.scrim[data-open="true"]{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(430px,90vw);
+  background:var(--paper);border-left:1px solid var(--rule);box-shadow:var(--shadow);
+  transform:translateX(102%);transition:transform .28s cubic-bezier(.4,.1,.2,1);
+  display:flex;flex-direction:column;
+}
+.drawer[data-open="true"]{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.4,.1,.2,1)}
+.drawer[data-open="false"]{visibility:hidden;transition:transform .28s cubic-bezier(.4,.1,.2,1),visibility 0s linear .3s}
+.drawer-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px 18px;border-bottom:1px solid var(--rule);flex:none;
+}
+.drawer-head h2{font-size:20px}
+.drawer-body{overflow-y:auto;padding:6px 20px 40px;-webkit-overflow-scrolling:touch}
+.drawer section{padding:20px 0;border-bottom:1px solid var(--rule)}
+.drawer section:last-of-type{border-bottom:0}
+.drawer h3{font-size:16px;font-family:var(--sans);font-weight:600;letter-spacing:.005em;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.drawer .fine{margin-bottom:12px}
+.drawer label{display:block;margin-top:14px}
+.drawer .lab{display:block;font-size:11px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);margin-bottom:7px}
+.drawer select,.drawer input[type="password"],.drawer input[type="text"]{
+  width:100%;min-height:48px;padding:11px 13px;border:1px solid var(--rule);border-radius:3px;
+  background:var(--card);font-family:inherit;font-size:15px;color:var(--ink);
+}
+.drawer select:focus,.drawer input:focus{outline:none;border-color:var(--forest);box-shadow:var(--focus)}
+input[type="range"]{width:100%;accent-color:var(--forest);min-height:40px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.key-state{font-size:12.5px;line-height:1.55;margin-top:10px;color:var(--ink-2);min-height:1px}
+.key-state.ok{color:var(--forest)}
+.key-state.bad{color:var(--clay)}
+.danger{color:var(--clay);text-decoration-color:rgba(156,91,51,.4)}
+.danger:hover{color:#7d4526}
+.drawer-foot{padding:22px 0 0;font-size:12px;color:var(--ink-3);line-height:1.6}
+
+/* utils */
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+.hr{height:1px;background:var(--rule);border:0;margin:30px 0}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#/" aria-label="ThinkBridge home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 23c0-7 5-11.5 11-11.5S27 16 27 23" fill="none" stroke="#2D5A4C" stroke-width="2.2" stroke-linecap="round"/><path d="M4 23h24" stroke="#16233F" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span>ThinkBridge<span class="mark-dot" aria-hidden="true"></span></span>
+    </a>
+    <div class="topbar-side">
+      <span class="topbar-note">Seminar Room · English</span>
+      <button class="icon-btn" id="openSettings" aria-label="Open settings" aria-expanded="false" aria-controls="drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M12 2.6v2.4M12 19v2.4M4.4 12H2M22 12h-2.4M5.9 5.9 7.6 7.6M16.4 16.4l1.7 1.7M18.1 5.9l-1.7 1.7M7.6 16.4l-1.7 1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="page" tabindex="-1"></main>
+
+<footer class="site-foot">
+  <div class="wrap in">
+    <div>
+      <p class="brandline">ThinkBridge · a thinking seminar for curious minds</p>
+      <p style="margin-top:8px">Everything you write stays in this browser. No account, no tracking, no marks.</p>
+    </div>
+    <p>English only, always. <button class="btn-quiet" id="footSettings" style="min-height:32px;font-size:12.5px">Settings</button></p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" data-open="false"></div>
+
+<aside class="drawer" id="drawer" data-open="false" aria-hidden="true" aria-labelledby="drawerTitle">
+  <div class="drawer-head">
+    <h2 id="drawerTitle">Teacher settings</h2>
+    <button class="icon-btn" id="closeSettings" aria-label="Close settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <section>
+      <h3>Read-aloud</h3>
+      <p class="fine">The teacher voice reads each prompt in English. If your device has no speech support, everything still works — read at your own pace.</p>
+      <label for="voiceSel"><span class="lab">Voice</span>
+        <select id="voiceSel"><option value="">Automatic (English)</option></select>
+      </label>
+      <label for="rate"><span class="lab">Pace</span>
+        <input type="range" id="rate" min="0.7" max="1.15" step="0.05" value="0.92">
+      </label>
+      <div class="row">
+        <button class="btn btn-ghost btn-sm" id="testVoice">Hear a sample</button>
+      </div>
+      <p class="key-state" id="voiceState"></p>
+    </section>
+
+    <section>
+      <h3>Live AI Teacher <span class="badge">optional</span></h3>
+      <p class="fine">Off by default, and never required. If you paste your own Google Gemini API key, you can ask a live follow-up about your own answer. The key is stored only in this browser and is sent only to Google's API — together with the lesson, your stance and your writing.</p>
+      <label for="apiKey"><span class="lab">Gemini API key</span>
+        <input type="password" id="apiKey" autocomplete="off" spellcheck="false" placeholder="AIza…">
+      </label>
+      <div class="row">
+        <button class="btn btn-ghost btn-sm" id="saveKey">Save key</button>
+        <button class="btn btn-quiet btn-sm" id="checkKey">Check key</button>
+        <button class="btn btn-quiet btn-sm danger" id="forgetKey">Forget</button>
+      </div>
+      <p class="key-state" id="keyState"></p>
+    </section>
+
+    <section>
+      <h3>Your work</h3>
+      <p class="fine">Your stances, writing and self-checks are saved in this browser only. Clear them any time; the lesson content is always here.</p>
+      <button class="btn btn-quiet btn-sm danger" id="resetAll">Clear my work on this device</button>
+      <p class="key-state" id="resetState"></p>
+    </section>
+
+    <p class="drawer-foot">ThinkBridge is a practice room, not a test. There is no correct answer at the door — only thinking you can explain.<br><br>Built for adults who want to think in English.</p>
+  </div>
+</aside>
+<script>
+"use strict";
+
+/* ============================================================
+   1. CONTENT
+   ============================================================ */
+const TRACKS = [
+{
+  id: "foundation", no: "01", name: "Foundation",
+  grades: "A2–B1", focus: "Everyday and workplace dilemmas",
+  line: "The situations you already live in: a meeting, an offer, a colleague, a long week.",
+  brief: `We begin with situations you already live in: a meeting where you are not sure, an offer that looks good on paper, a colleague who takes credit, a team that stays late. The English here stays clear and the sentences stay short — because thinking is easier when the language is not in the way. Nobody needs perfect grammar to take a position.`,
+  wordTarget: 40,
+  frames: [
+    `I think ___ because ___.`,
+    `One reason is ___.`,
+    `For example, ___.`,
+    `Some people say ___, but I think ___.`,
+    `This is important because ___.`,
+    `If ___, then ___.`
+  ],
+  lessons: [
+  {
+    id: "fnd-1", n: "01", title: "Speaking Up When You Are Unsure",
+    concept: "Voice",
+    question: "When you do not fully understand, what is the best thing to do in a meeting?",
+    scene: [
+      `You are in a team meeting. Your manager explains a new plan for the next three months. Most people are nodding. You understand about seventy percent of it. One part is still unclear — and it is the part you will have to work on.`,
+      `Two options are in front of you. You can say, "Sorry, could you explain that part again?" Or you can stay quiet, read the notes later, and ask a colleague after the meeting.`,
+      `The meeting is moving fast. Someone has already started talking about the next topic.`
+    ],
+    stancePrompt: "What should you do — and what are you really afraid of?",
+    stances: [
+      { label: `Ask in the meeting, even if it slows things down.`, note: `If I do not understand, other people may not understand either.` },
+      { label: `Stay quiet now, and ask a colleague afterwards.`, note: `The meeting has a job to do. My question can wait.` },
+      { label: `Ask a short question that shows I am following: "Can I check one thing?"`, note: `There is a middle way that does not feel like interrupting.` }
+    ],
+    pushback: [
+      `Asking is honest. But what if your manager is impatient, or the question is about something you think you should already know? How would you ask in a way that keeps respect in the room?`,
+      `Waiting is polite. But if you wait, you may start the work with the wrong idea — and then the cost is much bigger. Where is the line between being patient and being silent?`,
+      `That sentence is a good tool. But it only works if you can say what you need in one line. What exactly would you ask, in your own words?`
+    ],
+    model: `There is no rule that works in every meeting, but there is a way to decide. Ask yourself two questions. First: will this cost more if I wait? If the answer is yes, ask now. Second: can I ask it in one short sentence? If the answer is yes, ask now — the room will not notice a good question, only a long one. A useful sentence is: "Can I check one thing before we move on? Which team owns the last part?" That is clear, respectful, and it takes eight seconds. Staying quiet is not always wrong. But if you stay quiet every time, people begin to think you understand everything — and then the work, not the meeting, becomes the place where you learn.`,
+    frames: [`The sentence I would use is: "___"`, `I would speak up if ___.`],
+    moves: [
+      `Asking a clear question is a professional skill, not a weakness.`,
+      `A short question costs the room less than a long misunderstanding.`,
+      `Decide by asking what is more expensive: eight seconds now, or two days later.`
+    ],
+    extend: [
+      `Write the exact sentence you would say. Then say it out loud three times.`,
+      `Think of a meeting where you stayed silent. What would you ask if you could go back?`
+    ]
+  },
+  {
+    id: "fnd-2", n: "02", title: "Convenience or Privacy?",
+    concept: "Data",
+    question: "Is a discount a fair price for your personal data?",
+    scene: [
+      `You download a free fitness app. It counts your steps and gives you a training plan.`,
+      `After two weeks, the app offers a deal: if you let it use your location and health data all the time, you get thirty percent off a smart watch. The app says the data helps it give you better advice.`,
+      `You read the privacy page. It says your data may be shared with partners. The partners are not named.`,
+      `The discount ends tonight.`
+    ],
+    stancePrompt: "Do you accept the deal?",
+    stances: [
+      { label: `Yes — I know what I am giving, and the discount is real.`, note: `A clear trade can be a fair trade.` },
+      { label: `No — if I cannot see who receives my data, I cannot really agree.`, note: `Consent needs information, not just a button.` },
+      { label: `Yes, but only the health data — not my location.`, note: `Take the part that helps, refuse the part that follows me around.` }
+    ],
+    pushback: [
+      `You say you understand the trade. Try to finish this sentence: my data goes to ___, and they can use it for ___. If you cannot finish it, is your yes really an informed yes?`,
+      `Refusing is simple and safe. But every refusal has a price — you pay more, or you get worse advice. How do you decide when privacy is worth that price?`,
+      `Separating the two kinds of data is clever. But does the app still work with only part of the data? And does the company accept a partial yes?`
+    ],
+    model: `This gets clearer when you separate three questions. What am I giving? To whom? For how long? Most people answer only the first one, because the first one is the only thing on the screen. If the app cannot tell you which partners receive your data, then the trade is not clear — and a trade you cannot see is not a trade you agreed to. That does not mean you must refuse. It means the honest answer is a conditional one: "I would accept if the company named its partners and let me limit the data to health only." When you say that sentence out loud, you find out quickly whether the offer is a fair deal or a price you were not allowed to see.`,
+    frames: [`I would accept if ___.`, `Before I decide, I need to know ___.`],
+    moves: [
+      `A clear trade needs three parts: what, who, and how long.`,
+      `Consent without information is only a button.`,
+      `A conditional yes is often more honest than a strong no.`
+    ],
+    extend: [
+      `Write one question you would send to the app company. Keep it under twenty words.`,
+      `Think of an app you already use for free. What are you paying with?`
+    ]
+  },
+  {
+    id: "fnd-3", n: "03", title: "Stability or a New Challenge?",
+    concept: "Risk",
+    question: "Should you choose the safe job or the interesting one?",
+    scene: [
+      `You have two offers.`,
+      `The first is your current company: same team, same work, a small raise, and you are good at it. Some days it feels flat.`,
+      `The second is a smaller company: twenty percent more money, the title you have wanted for two years, and a project you find genuinely interesting. The company is one year old, and two people have already left the team.`,
+      `You have five days to answer.`
+    ],
+    stancePrompt: "Which offer should you take — and what would make you change your mind?",
+    stances: [
+      { label: `Take the new job. Growth only happens when something feels uncertain.`, note: `You can recover from a wrong job faster than from a missed chance.` },
+      { label: `Stay. A stable job is the base that makes everything else possible.`, note: `Risks are easier to take when daily life is not at risk.` },
+      { label: `Get more information first, and make the decision a conditional one.`, note: `The real problem may be that you are deciding too fast.` }
+    ],
+    pushback: [
+      `Growth is a strong reason. But "growth" is a word people use for very different things. What kind of growth would this job give you — and how would you notice, in six months, if it did not happen?`,
+      `Stability protects you. But staying is also a decision with a cost, and that cost arrives slowly — one flat year at a time. How would you know when the safe choice has become the expensive one?`,
+      `More information is always good in theory. But the company may not answer honestly, and the deadline will not move. What is the one question you would ask, and what answer would decide it?`
+    ],
+    model: `This feels like a choice between two jobs, but it is really a choice between two kinds of risk. The new job risks money, comfort and time. Staying risks something quieter: staying the same. A strong answer names both risks, then asks which mistake you could recover from. Most people can recover from a job that does not work out — they lose a year and gain a story. It is much harder to recover from a decade of work that asked nothing of you. None of that means you should always leave. It means the sentence "I am staying because it is safe" should be followed by "and here is what I am doing with the safety." Stability is valuable when it buys something. If it buys nothing, it is just a place to wait.`,
+    frames: [`The bigger risk here is ___, because ___.`, `I would change my mind if ___.`],
+    moves: [
+      `Name both risks, including the quiet one.`,
+      `Ask which mistake you could actually recover from.`,
+      `A safe choice needs a purpose, or it is only a delay.`
+    ],
+    extend: [
+      `Write the one question you would ask the new company. Then write the answer that would make you say yes.`,
+      `What would you want your life to look like in three years? Does either offer move you toward it?`
+    ]
+  },
+  {
+    id: "fnd-4", n: "04", title: "Is Working Longer Always Working Better?",
+    concept: "Time",
+    question: "If the team stays late every day, should you stay too?",
+    scene: [
+      `It is 6 p.m. You have finished your work. Your bag is packed.`,
+      `Two colleagues are still at their desks. One is writing a report; the other is waiting for an answer from another team. Your manager walks past and says, "Good, everyone is still here."`,
+      `Nobody has asked you to stay. But nobody has said you can go, either.`,
+      `Tomorrow your work starts again at 9 a.m.`
+    ],
+    stancePrompt: "What do you do — and what would you want your manager to understand?",
+    stances: [
+      { label: `Leave. I finished my work, and rest is part of doing it well.`, note: `Working time is not the same thing as work.` },
+      { label: `Stay today, because being seen to be absent has its own cost.`, note: `Sometimes you are managing your reputation, not your work.` },
+      { label: `Leave, but say something: "I am finished for today; here is what is ready for tomorrow."`, note: `Visible work is fairer than silent hours.` }
+    ],
+    pushback: [
+      `Leaving is honest. But if everyone reads your empty desk as a lack of commitment, your work may still be judged by your absence. How can you protect the evidence of your work without giving away your evening?`,
+      `You are reading the room, and that is a real skill. But if the room is wrong, does following it make you right? What would have to happen for "everyone stays late" to stop being the rule?`,
+      `That sentence is a good start. But a sentence does not change a culture. What would you need from your manager — in writing, or in a meeting — for it to work more than once?`
+    ],
+    model: `This is not really about six o'clock. It is about what the team measures. If people are rewarded for being visible, then staying late is rational even when it produces nothing. If they are rewarded for what they finish, then leaving at six is rational too. A strong answer says this out loud and makes the measure visible: "I finished today's work, and tomorrow's plan is ready. If something is urgent, tell me now and I will stay." That sentence does two things at once. It protects your evening, and it shows that your work is not disappearing — it is finished. Cultures change slowly, and rarely because one person left early. They change when someone gives the manager a better way to see the work.`,
+    frames: [`What the team really measures is ___.`, `What I would say is: "___"`],
+    moves: [
+      `Separate hours from output, and ask which one is being rewarded.`,
+      `Make finished work visible, so silence is not read as absence.`,
+      `Change a culture by giving people a better measure, not by staying later.`
+    ],
+    extend: [
+      `Write a two-line message to your manager, for tomorrow morning, that makes your finished work visible.`,
+      `Is there a time when staying late is the right choice? What makes that different from this evening?`
+    ]
+  },
+  {
+    id: "fnd-5", n: "05", title: "Someone Else's Idea",
+    concept: "Credit",
+    question: "A colleague presents your idea as her own. What is the fair response?",
+    scene: [
+      `On Monday you send a short message to your team with an idea for a new process. Two people reply: "Interesting."`,
+      `On Wednesday, at a meeting with the director, a colleague presents the same idea. She does not mention your message. The director likes it. She is asked to lead the project.`,
+      `After the meeting she says to you, "I hope that is okay. I thought we were working on it together."`
+    ],
+    stancePrompt: "What do you say — and what do you actually want from this?",
+    stances: [
+      { label: `Say it clearly in the next meeting: the idea started in my message.`, note: `Credit matters, and silence can look like agreement.` },
+      { label: `Speak to her first, privately, before anything else.`, note: `Give her a chance to correct it without an audience.` },
+      { label: `Let it go, but learn from it: share ideas in writing to more people next time.`, note: `Protect the work without making an enemy.` }
+    ],
+    pushback: [
+      `Clarity protects you. But how you say it matters more than whether you say it. What would you say that keeps the project alive and does not make you look small?`,
+      `Speaking privately is fair. But what if she says "of course it was ours" and changes nothing? What is your next step, and when do you take it?`,
+      `Learning from it is wise. But "let it go" can become a habit, and habits are hard to see from the inside. What is the difference between letting this one go and letting all of them go?`
+    ],
+    model: `Three things are mixed together here: the idea, the credit, and the relationship. Most people argue about all three at once and lose two of them. A strong answer separates them. First the fact: the idea came from your message, and that is checkable, so you do not have to fight about it. Second the request: you want to be part of the project, not only named after it. Third the tone: you want a colleague, not a verdict. One sentence can carry all three: "I am glad the director liked it — it started in my Monday message, and I would like to work on it with you." If she agrees, the problem is solved in ten seconds. If she does not, you now know something important, and you can decide what to do with it calmly, instead of in a meeting.`,
+    frames: [`What I want from this is ___, not ___.`, `I would say: "___"`],
+    moves: [
+      `Separate the fact, the request and the relationship.`,
+      `Ask for the outcome you want, not only for recognition.`,
+      `A private first move keeps the door open without giving up the point.`
+    ],
+    extend: [
+      `Write the message you would send her that evening. Keep it to three sentences.`,
+      `Who in your workplace is good at this? What do they actually say?`
+    ]
+  }
+  ]
+},
+{
+  id: "intermediate", no: "02", name: "Intermediate",
+  grades: "B1–B2", focus: "Society, technology and modern life",
+  line: "Algorithms, city streets, AI images, comparison, and the true price of fast delivery.",
+  brief: `Here the questions widen into society and technology: an algorithm that decides what you see, a city that limits cars, an image a machine made, a feed that trades connection for comparison. We practise naming a trade-off, following the evidence, and saying where our own view might be wrong — in English that is still clear enough to be understood the first time.`,
+  wordTarget: 70,
+  frames: [
+    `While some argue ___, I think ___ because ___.`,
+    `The strongest reason for my view is ___.`,
+    `This works when ___; it fails when ___.`,
+    `Someone who disagrees would say ___, and I would answer ___.`,
+    `The evidence that would change my mind is ___.`,
+    `The trade-off here is ___ against ___.`
+  ],
+  lessons: [
+  {
+    id: "int-1", n: "01", title: "The Algorithm and Your Free Choice",
+    concept: "Attention",
+    question: "If an app decides what you see, how free is your choice?",
+    scene: [
+      `Your video app knows what keeps you watching. It does not choose your interests; it shows more of whatever holds you longest — and anger holds people longer than almost anything else.`,
+      `You notice that you have watched forty minutes of content that makes you feel bad about the world. You did not choose it. You also did not stop.`,
+      `A friend says: "You decide what you watch. Nobody made you." You are not so sure.`
+    ],
+    stancePrompt: "Is this your choice, the design's fault, or both?",
+    stances: [
+      { label: `It is my choice. I can close the app, and I do.`, note: `Responsibility starts with the person holding the phone.` },
+      { label: `The design is doing the work. A system built to hold attention is not a neutral shelf.`, note: `Someone built the slope, and someone measures the time.` },
+      { label: `Both — I choose the next action, they choose the default. The second one is stronger.`, note: `Power is not equal on both sides.` }
+    ],
+    pushback: [
+      `You can close the app, and sometimes you do. But a choice made eighty times a day, in a system designed to make one option frictionless, is a different kind of choice from a decision made once. What would make your choice a real one, rather than a repeated intention?`,
+      `You point at the design, and you are right about the slope. But if the design is entirely responsible, then no one can ever be responsible for anything they watch. Where would you draw the line between influence and control?`,
+      `Saying "both" is often the honest answer. But "both" can also be a way to avoid saying who should act. If you had to name one change, made by one actor, what would it be?`
+    ],
+    model: `The strongest answer separates two things that are usually blended: influence and control. The app influences what you see, strongly and measurably. It does not control whether you open it. That distinction matters because responsibility follows power, and the power is not equal: the app controls the default, you control the next action. A fair answer sounds like this: "It is mostly the design, because the design sets the default, and defaults decide most behaviour. But I keep the part I actually own, which is the choice to notice and to close." That answer is uncomfortable for both sides, which is usually a sign that it is close to true. And it suggests a practical step: change the default, not only the intention.`,
+    frames: [`The difference between influence and control here is ___.`, `The actor with the most power in this situation is ___.`],
+    moves: [
+      `Separate influence from control; responsibility follows power.`,
+      `"Both" is only useful when you say who should act.`,
+      `Defaults decide most behaviour — so change the default.`
+    ],
+    extend: [
+      `Name one default you could change on your own phone tonight. What would you expect to happen?`,
+      `If you had five minutes with the app's designer, what would you ask them to change first?`
+    ]
+  },
+  {
+    id: "int-2", n: "02", title: "Should Cities Limit Cars Downtown?",
+    concept: "Policy",
+    question: "When a city restricts cars, who wins and who pays?",
+    scene: [
+      `A city is voting on a plan. Cars would be banned from the centre on weekdays, 7 a.m. to 7 p.m. Buses and bicycles would be free for the first year.`,
+      `Supporters point to cleaner air, fewer accidents and quieter streets. Shop owners say their customers drive in from outside the city and will simply go to a shopping centre instead. A delivery driver has four stops in the centre and cannot carry the boxes on a bus. A nurse who works nights says the first bus leaves too late for her shift.`,
+      `The plan passes or fails in three weeks.`
+    ],
+    stancePrompt: "Should the city limit cars downtown — and who should carry the cost?",
+    stances: [
+      { label: `Yes. A city centre is for people, and cleaner air is worth the change.`, note: `The benefit is shared by everyone who breathes.` },
+      { label: `Not yet. Fix the alternatives first, or the people with the least choice will pay.`, note: `A restriction is only fair when a real alternative exists.` },
+      { label: `Yes, but with exceptions and compensation: deliveries, night workers, disabled drivers.`, note: `The principle is right; the details decide who it hurts.` }
+    ],
+    pushback: [
+      `You are right that air is shared. But the shop owner and the delivery driver also breathe it — and they may lose income under the same plan. Is a benefit for everyone still fair when the cost falls on a few?`,
+      `Fixing the alternatives first is careful. But "not yet" can last forever, and the air does not wait. What would have to exist for you to say yes, and how long would you give the city to build it?`,
+      `Exceptions make the plan fairer. But every exception makes the rule weaker and harder to enforce. Which exceptions would you refuse, and why?`
+    ],
+    model: `This is a policy question, so the answer has to be more than a preference. A strong response has three parts. First the goal: cleaner air and safer streets, which is a public good no single driver can produce alone. Second the mechanism: a restriction only works if people have a real alternative — so the bus, the bike lane and the night service are not extras, they are part of the policy. Third the distribution: someone will carry a cost, and a fair policy says who, and pays them. That gives a concrete position: "Yes, with a later start date for the zone, a funded delivery scheme, and a night bus from day one — because a restriction without an alternative is just a fine for being poor."`,
+    frames: [`A fair version of this plan would include ___, because ___.`, `The group that carries the highest cost is ___.`],
+    moves: [
+      `A public good still needs a plan for who pays.`,
+      `Restrictions are fair only when an alternative exists.`,
+      `A policy becomes real when it names a date, a cost and a recipient.`
+    ],
+    extend: [
+      `Write one sentence a shop owner could accept. Does it cost you anything?`,
+      `Would your answer change if the city were small and the buses already good? Why?`
+    ]
+  },
+  {
+    id: "int-3", n: "03", title: "AI Art and Human Creativity",
+    concept: "Authorship",
+    question: "If a machine can make an image in ten seconds, what is a human artist for?",
+    scene: [
+      `An illustrator spends three weeks on a book cover. The publisher's new tool makes forty covers in an afternoon, in a similar style, after being trained on thousands of images — including hers.`,
+      `She is told the tool is only for "early ideas". Two months later, one of its images is on a magazine cover, and no one can say whose work it learned from.`,
+      `A student says: "Art is about the result. If the result is good, who cares who made it?" An art teacher answers: "Then why do we sign anything?"`
+    ],
+    stancePrompt: "Where is the real problem — the training, the output, or the market?",
+    stances: [
+      { label: `The training. Using an artist's work without permission is a taking, even if nothing is copied.`, note: `The wrong happens before the image exists.` },
+      { label: `The market. The harm is that an illustrator cannot earn, not that a machine can draw.`, note: `Follow the money and the lost work.` },
+      { label: `Neither. The problem is that we stopped valuing the making, and no law can fix a value.`, note: `This is a cultural loss more than a legal one.` }
+    ],
+    pushback: [
+      `You locate the wrong in the training. But every artist also learns from the artists before them, without permission. What is the difference between learning from work and training on it — and can you say it in one sentence?`,
+      `You follow the harm to the income, which is concrete and fair. But if the publisher uses the tool and pays the illustrator for something else, has the harm disappeared? What if it has not?`,
+      `You are pointing at something real: a change in what we value. But "we stopped valuing it" is hard to prove and harder to fix. What would valuing it look like in practice — in a contract, a price, or a classroom?`
+    ],
+    model: `The three answers are not equally strong, and the strongest one is not the angriest. Start with what can be checked: the model was trained on her work, and that is a fact; the style can be recognised, which is close to a fact; the lost commission is a fact. Then separate the claims. Style cannot be owned, so "it looks like hers" is not enough on its own. Consent is a different question from copying, and the law is behind on it. Income is a different question again, and it is the one the illustrator will feel first. A defensible position names all three and chooses where to act: "The wrong is the unlicensed training, and the remedy is a licence with a real price. The market harm is real but slower to fix, and pretending otherwise makes my argument weaker."`,
+    frames: [`The clearest harm in this case is ___, because ___.`, `A rule that would actually help the illustrator is ___.`],
+    moves: [
+      `Rank the harms before choosing the remedy.`,
+      `Notice when a strong argument is aimed at the wrong target.`,
+      `Style, consent and income are three different questions.`
+    ],
+    extend: [
+      `Write one rule you would put in the publisher's contract. What would it protect?`,
+      `Have you used an AI image or text? Would your answer change if you were the illustrator?`
+    ]
+  },
+  {
+    id: "int-4", n: "04", title: "Connection or Comparison?",
+    concept: "Well-being",
+    question: "Does social media connect us, or mostly make us compare?",
+    scene: [
+      `A group of adults keeps a diary for one week: when they use social media, for how long, and how they feel afterwards.`,
+      `The results are mixed. Several people feel closer to friends they rarely see. Several feel worse after scrolling, especially late at night. Nearly everyone underestimates their own daily time — by about half.`,
+      `One participant says: "It is not the app. It is the people who only post the good parts." Another answers: "Then the app is designed for exactly those people."`
+    ],
+    stancePrompt: "What is the fairest conclusion you can draw from this evidence?",
+    stances: [
+      { label: `The evidence is too mixed to blame the app; the effect depends on how people use it.`, note: `Different uses, different results.` },
+      { label: `The pattern is clear enough: comparison is built into the format, and the format wins.`, note: `The design shapes the content.` },
+      { label: `The honest answer is that we do not know yet, and we should say so instead of choosing a side.`, note: `Uncertainty is a finding, not a failure.` }
+    ],
+    pushback: [
+      `You are right that use matters. But "it depends on the user" can be used to end every conversation about design. What would you need to see before you concluded that the design, not the user, is the main cause?`,
+      `The pattern is strong, and you are reading it well. But a diary measures what people remember, and people underestimate their own time by half. How much does that weaken your conclusion?`,
+      `Saying "we do not know" is honest. But decisions are being made now — by schools, by families, by the people in that diary. What would you do while you wait for better evidence?`
+    ],
+    model: `The most defensible answer here is smaller than either headline. The diary shows a correlation: more late-night scrolling, worse mood. It does not show that the app causes the mood, or that the mood causes the scrolling. It also shows a measurement problem — people misreport their own time — which should make everyone humbler. A strong answer says: "The evidence supports one narrow claim: for some people, late-night use is followed by lower mood. It does not support the claim that social media is bad for everyone." Then it adds the part most people skip: what would change your mind. If a study followed the same people with measured, not remembered, screen time and the pattern held, the design explanation would get much stronger. Until then, both sides are describing a feeling and calling it a fact.`,
+    frames: [`The evidence supports ___, but not ___.`, `What would change my mind is ___.`],
+    moves: [
+      `Say what the evidence supports — and what it does not.`,
+      `Remembered time is not measured time.`,
+      `Name the study that would change your view.`
+    ],
+    extend: [
+      `Design a one-week test you could run on yourself. What would you measure, and how?`,
+      `Which is more useful: knowing your screen time, or knowing how you feel after it? Why?`
+    ]
+  },
+  {
+    id: "int-5", n: "05", title: "The Cost of Fast Delivery",
+    concept: "Consumption",
+    question: "If delivery is almost free, who is paying for the speed?",
+    scene: [
+      `Same-day delivery costs you nothing extra. Behind it: a warehouse worker who is timed between picks, a driver who is paid per parcel, a city with more vans and worse traffic, and a return that is cheaper to send back than to resell.`,
+      `You order a jacket in two sizes, keep one, and send the other back. It feels efficient.`,
+      `A friend who works in a warehouse says the algorithm sets a target that only gets faster. "Every month it goes up. We are not faster. The target moves."`
+    ],
+    stancePrompt: "What responsibility do you have, as a customer, for a system you did not design?",
+    stances: [
+      { label: `Some. I create the demand, and demand is not innocent.`, note: `Every order is a small vote for how the work is organised.` },
+      { label: `Almost none. A customer cannot fix a warehouse; only the company and the law can.`, note: `Responsibility should sit where the power is.` },
+      { label: `More than none, less than all — enough to change one habit and say why.`, note: `Small, visible action plus a public reason.` }
+    ],
+    pushback: [
+      `You accept some responsibility, which is honest. But what exactly should you do — order less, pay more, complain? Which of those actually reaches the warehouse worker's target?`,
+      `You put responsibility where the power is, which is a strong principle. But "the company should fix it" has been true for ten years, and the target still rises. If customers have no responsibility at all, what is left that could change it?`,
+      `You are aiming at a middle position. But middle positions are easy to hold and hard to measure. What habit would you change, and how would you know it was worth the cost?`
+    ],
+    model: `This question gets clearer when you separate three kinds of responsibility: causal, moral and practical. You are causally part of the system — your order exists, and a van drives for it. You are morally responsible in a limited way: you cannot know every detail, and no customer designed the target. You are practically responsible for the one thing you control, which is your next order. That gives an honest answer: "I am not responsible for the warehouse algorithm, and I should not pretend that buying less will fix it. But I am responsible for what I can do, and I can stop returning three items to keep one." Small, specific, and honest about its limits — which is more useful than either guilt or innocence.`,
+    frames: [`I am responsible for ___, and not for ___.`, `The one habit I would change is ___.`],
+    moves: [
+      `Separate causal, moral and practical responsibility.`,
+      `Name the action you control instead of the system you do not.`,
+      `A small specific change is more honest than general guilt.`
+    ],
+    extend: [
+      `Write a two-sentence message you could send to the company. Would you send it?`,
+      `Where else in your week do you benefit from a price someone else pays? Pick one and describe it.`
+    ]
+  }
+  ]
+},
+{
+  id: "seminar", no: "03", name: "Seminar",
+  grades: "B2–C1", focus: "Harkness-style ethics and policy",
+  line: "Autonomous cars, basic income, gene editing, objectivity, and the right to be forgotten.",
+  brief: `This is a Harkness room. You will take a position before you feel entirely ready, invite the strongest objection to it, and say what evidence would make you change your mind. The aim is not to win the conversation. It is to leave carrying a better argument than the one you brought in — in English that can hold a real disagreement without becoming a quarrel.`,
+  wordTarget: 100,
+  frames: [
+    `From an ethical standpoint, ___.`,
+    `I hold that ___, primarily because ___.`,
+    `A strong counterargument is ___, however ___.`,
+    `This position commits me to ___, and I accept that because ___.`,
+    `The distinction that matters here is ___ rather than ___.`,
+    `I would revise my view if ___.`
+  ],
+  lessons: [
+  {
+    id: "sem-1", n: "01", title: "The Autonomous Car's Choice",
+    concept: "Ethics of risk",
+    question: "How should a machine decide whom to protect in an accident?",
+    scene: [
+      `An autonomous car has one second before impact. A child has run into the road. Swerving protects the child and puts the passenger at greater risk. Braking cannot stop the car in time.`,
+      `Engineers must choose a rule, and every car in the fleet will follow it. Regulators want the rule published. Manufacturers want it flexible. Insurers want it predictable.`,
+      `A parent asks the seminar: "Would you buy a car that is programmed to sacrifice you?"`
+    ],
+    stancePrompt: "Who should set the rule — engineers, regulators, or buyers — and on what principle?",
+    stances: [
+      { label: `Regulators should set it publicly, on the principle that saves the most lives overall.`, note: `A public rule is accountable in a way a private one is not.` },
+      { label: `The owner should choose, as they accept risk in every other purchase.`, note: `Informed consent is the fairest basis for risk.` },
+      { label: `No single rule is defensible. Slow the technology until the question can be answered.`, note: `Some decisions should not be automated first and justified later.` }
+    ],
+    pushback: [
+      `Aggregate lives is a clean principle on a spreadsheet. But the car must choose in a specific second, with a specific person in the seat. What would you say to the passenger who bought the car designed to save the stranger?`,
+      `Owner choice respects autonomy. But buyers will choose the rule that protects them, and the road is shared with people who never bought the car. Can a private choice be fair when the risk falls on a third party?`,
+      `Delaying is intellectually honest. But delay also has a cost: human drivers kill people every day. What evidence would make waiting more ethical than deciding?`
+    ],
+    model: `A strong seminar answer begins by refusing the trolley-problem frame, because it hides the real question. The scenario asks whom to kill; the policy asks who decides, with what information, and with what accountability afterwards. Those are different problems, and only the second one can be legislated. My position would be: the rule should be set by a regulator, published, and written in terms of risk thresholds rather than named victims — because a rule that needs a face cannot be applied consistently. That commits me to accepting that a car may protect a pedestrian at the owner's expense, which is a real cost I should state rather than avoid. It also commits me to a review clause: if the published rule produces outcomes the public rejects, it must be able to change. The question is not whether the machine has values. It is whether we are willing to write ours down where they can be argued with.`,
+    frames: [`The question the scenario hides is ___.`, `My position requires me to accept ___.`],
+    moves: [
+      `Notice which frame the question uses, and whether it hides the real decision.`,
+      `Ask who decides and who is accountable, not only what is decided.`,
+      `Accept the cost your principle imposes on you.`
+    ],
+    extend: [
+      `Write the two-sentence rule you would publish, as a regulator. Who would object to it?`,
+      `Would your answer change if every car on the road were autonomous? Why?`
+    ]
+  },
+  {
+    id: "sem-2", n: "02", title: "Basic Income or a Job Guarantee?",
+    concept: "Welfare & work",
+    question: "If work disappears, should the state pay everyone, or employ everyone?",
+    scene: [
+      `Automation is removing routine jobs faster than new ones appear. Two proposals are on the table.`,
+      `A universal basic income: every adult receives a fixed monthly payment, no conditions, no means test. It is simple, it reaches everyone, and it is expensive.`,
+      `A job guarantee: the state employs anyone who wants work, in public projects, at a minimum wage. It gives people a role and a wage, and it costs less per person — but it makes the state an employer, and it keeps work at the centre of a person's worth.`,
+      `A retired teacher says: "I do not want a job. I want to be able to say no to one."`
+    ],
+    stancePrompt: "Which proposal is more just — and what does each one assume about the value of work?",
+    stances: [
+      { label: `UBI. Unconditional payment respects the person; a job guarantee makes survival conditional on work.`, note: `Dignity should not require employment.` },
+      { label: `A job guarantee. Income is not the only thing work gives — structure, belonging, a reason to leave the house.`, note: `People need more than money.` },
+      { label: `Neither alone. A basic income plus public work for those who want it; they are not opposites.`, note: `The disagreement is partly a false choice.` }
+    ],
+    pushback: [
+      `Unconditionality respects the person, and it is expensive. If the payment is too low to live on, it is freedom on paper. If it is high enough, the tax base must carry it. Which version are you defending, and who pays?`,
+      `You defend work as more than income, which is generous. But the retired teacher does not want a job, and a job guarantee offers her only a lower payment. Is a policy just if it works only for people who want what it provides?`,
+      `Combining them sounds reasonable. But a combined policy may get the worst of both: expensive, complicated, and easy to cut. What would you protect first if the budget fell by a third?`
+    ],
+    model: `The disagreement is less about money than about what a person is owed. A UBI rests on the claim that membership in a society is enough — you do not have to earn your place. A job guarantee rests on the claim that contribution is part of dignity, and that a society owes people a role as well as an income. Both are respectable, and neither can be settled by arithmetic alone. A defensible position states which claim it accepts and what it gives up. For example: "I defend a UBI at a level that covers housing and food, because the retired teacher's 'no' is the whole point — a right you must qualify for is not a right. I accept that this weakens the case for public work, and I would fund a smaller version of it for those who want it: not as an obligation, but as an offer." That answer is expensive, and it says so.`,
+    frames: [`The claim about human dignity underneath my position is ___.`, `What my position gives up is ___.`],
+    moves: [
+      `Find the claim about persons underneath the budget argument.`,
+      `Say what your position sacrifices, not only what it protects.`,
+      `Distinguish a right from an offer.`
+    ],
+    extend: [
+      `Write the sentence you would say to the retired teacher, and the sentence you would say to the taxpayer. Do they agree?`,
+      `If automation doubled again in ten years, would your answer change? In what direction?`
+    ]
+  },
+  {
+    id: "sem-3", n: "03", title: "Gene Editing: Therapy or Enhancement?",
+    concept: "Bioethics",
+    question: "Where is the line between curing a disease and designing a child?",
+    scene: [
+      `A clinic can edit a single gene in an embryo. For one condition, the edit prevents a disease that would cause years of pain. For another, the same technique produces greater height, or a lower risk of a common illness that most people manage with medicine.`,
+      `The first is called therapy. The second is called enhancement. The technique is identical.`,
+      `The clinic proposes to offer the first and refuse the second. A parent asks: "If you can prevent my child's suffering, why is my neighbour's choice of height any of your business?"`
+    ],
+    stancePrompt: "Is the line between therapy and enhancement defensible — and who should draw it?",
+    stances: [
+      { label: `The line holds: treating disease restores a normal life; enhancement seeks an advantage over others.`, note: `The distinction is about fairness, not biology.` },
+      { label: `The line is a fiction. Once the technique exists, the only question is who can afford it.`, note: `A distinction that cannot be enforced is a decoration.` },
+      { label: `Draw a different line: allow edits that reduce suffering, refuse those that create advantage, and regulate the market.`, note: `The principle is fair; the boundary needs institutions.` }
+    ],
+    pushback: [
+      `Restoring a normal life sounds humane. But "normal" is doing a lot of work in that sentence — normal for whom, and at what age? And if a disease is common, is preventing it therapy or an advantage?`,
+      `You say the line is a fiction. But every regulation draws a line somewhere, and enforcement is a separate problem from justification. Is a rule worthless because it is imperfect?`,
+      `You move the question from biology to fairness, which is the right move. But an edit that reduces suffering for one child raises the average for everyone else. When does a benefit become an advantage, and who decides?`
+    ],
+    model: `The therapy/enhancement distinction is usually defended on fairness grounds rather than biological ones: therapy aims at the normal range, enhancement aims above it. That is a decent principle, and it runs immediately into two problems. First, the normal range is a moving average, and the average moves as soon as some people are edited. Second, the market will not respect a line it can sell around. So the honest choice is not whether to draw a line, but whether to build an institution that can hold one. My position: permit edits that prevent serious disease, refuse those that produce competitive advantage, and accept that this requires a public body with the power to say no — because a principle without an institution is a preference. I would also concede what that costs: some suffering that could have been prevented will not be, because the same technique cannot be sold to one family and forbidden to another.`,
+    frames: [`The distinction I would defend is ___, and it fails when ___.`, `The institution needed to hold this line is ___.`],
+    moves: [
+      `Ask whether a principle survives the market that will sell around it.`,
+      `A line needs an institution, not only an argument.`,
+      `Concede the suffering your principle permits.`
+    ],
+    extend: [
+      `Write the clinic's one-sentence policy. Where would a lawyer attack it?`,
+      `Is there an enhancement you already use — tutoring, braces, coaching? Does that change your view?`
+    ]
+  },
+  {
+    id: "sem-4", n: "04", title: "Does Objectivity Exist in News?",
+    concept: "Journalism",
+    question: "Can a news report be objective, or only fair?",
+    scene: [
+      `A newspaper publishes two versions of the same event. Both are factually accurate. One leads with the number of people who lost their homes; the other leads with the cost to the city. The first is read by one half of the city, the second by the other half.`,
+      `The editor defends both: "We reported the facts. The order is editing, not opinion." A reader replies: "The order is the opinion. You just moved it somewhere I cannot see."`,
+      `The newsroom is writing its standards page.`
+    ],
+    stancePrompt: "What should the standard be — objectivity, neutrality, or fairness — and can any of them be practised?",
+    stances: [
+      { label: `Objectivity is impossible and should be dropped. Promise fairness and transparency instead.`, note: `An honest limit is better than a false promise.` },
+      { label: `Neutrality is the wrong goal; it allows false balance. Promise accuracy and evidence.`, note: `Two sides are not always equally supported.` },
+      { label: `Keep objectivity as an aspiration, but make the method visible: sources, choices, corrections.`, note: `The ideal is useful when it is auditable.` }
+    ],
+    pushback: [
+      `Fairness is a better promise than objectivity. But fairness to whom — and who checks it? If the standard is "we were fair", what happens when readers disagree about what fair means?`,
+      `You are right that false balance is a failure. But who decides which side has the evidence? A newsroom that decides alone has replaced neutrality with its own judgment, and called it accuracy.`,
+      `Making the method visible is a strong answer. But most readers never open the method page. If transparency is available only to people who look for it, does it change anything?`
+    ],
+    model: `The word "objective" is doing two jobs in this debate, and they should be separated. It can mean "not influenced by opinion", which is impossible for a human newsroom, or "checkable against evidence", which is achievable and valuable. The first is a promise no one can keep, and keeping it on the standards page teaches readers to expect something that will not arrive. The second is a method: named sources, published corrections, disclosed ownership, and a visible reason for the order of facts. My position is that a newsroom should promise the second and stop using the first as a slogan. That commits me to a real cost: readers who want a neutral voice will feel the paper has taken a side, even when it has only shown its work. I accept that, because a visible method can be argued with, and an invisible claim of objectivity cannot.`,
+    frames: [`The word objectivity is being used to mean ___, and that matters because ___.`, `A standard that could be audited would look like ___.`],
+    moves: [
+      `Split a contested word into its different jobs.`,
+      `Prefer a standard that can be checked to one that can only be asserted.`,
+      `Name who is persuaded and who is disappointed by your answer.`
+    ],
+    extend: [
+      `Write two headline versions of one event you know well. Which one would you publish, and why?`,
+      `Is there a subject where neutrality would be wrong? What would you do instead?`
+    ]
+  },
+  {
+    id: "sem-5", n: "05", title: "The Right to Be Forgotten",
+    concept: "Privacy & record",
+    question: "Does a person have the right to be forgotten by the internet?",
+    scene: [
+      `Fifteen years ago, a young man was convicted of a fraud. He served his sentence, changed his work, and now runs a small business. When customers search his name, the first result is the old article, with his photograph and the word "fraud".`,
+      `He asks a search engine to remove the link in results for his name. The publisher objects: the article was accurate and is part of the public record. A journalist argues that removing it protects the powerful and damages the archive.`,
+      `The man answers: "I am not asking you to delete history. I am asking you not to put it at the top of my life."`
+    ],
+    stancePrompt: "Should the link be removed — and if it is, what does that do to the public record?",
+    stances: [
+      { label: `Remove it. A sentence served is a debt paid, and a permanent first result is a second sentence.`, note: `Rehabilitation requires a future that is not blocked.` },
+      { label: `Keep it. Accurate public records should not be edited by private request.`, note: `The archive belongs to everyone, not only to the person in it.` },
+      { label: `Neither delete nor keep: demote it, label the date, and let the reader decide.`, note: `A middle option that changes visibility, not existence.` }
+    ],
+    pushback: [
+      `You argue from rehabilitation, which is a serious claim. But the same right, applied to a politician or a company, could hide information the public needs. What limit would you write into it — and who applies it?`,
+      `You defend the archive, which protects everyone's access to the past. But the archive is not neutral: search ranking decides what is seen. If the record exists but nobody finds it, how different is that from deletion?`,
+      `Demotion is clever, and it fits how search works. But is it honest? The information is still there, and the person's life is still shaped by it. Does changing visibility answer the harm, or only soften it?`
+    ],
+    model: `The hardest part of this case is that both claims are about the same thing: the past. He wants a future that is not defined by it; the archive wants a past that cannot be edited. They are not disagreeing about facts. They are disagreeing about time — how long a fact should follow a person. A defensible position has to answer that directly. Mine would be: a right to demotion rather than deletion, limited to individuals rather than public figures or companies, applied only to spent convictions and outdated personal data, with the original still reachable through the publisher and the date always shown. That gives him a life and keeps the record intact. It costs something too: some readers will never find a fact a court once considered public, and I accept that, because the record's purpose is to inform the present, not to sentence the past.`,
+    frames: [`The disagreement here is about ___, not about facts.`, `The limit I would write into this right is ___.`],
+    moves: [
+      `When both sides are honest, find the dimension they are really arguing about — here, time.`,
+      `Prefer a remedy that changes visibility rather than existence.`,
+      `Write the limit into your own right before someone writes it for you.`
+    ],
+    extend: [
+      `Write the search company's decision in three sentences. Who would appeal it, and on what grounds?`,
+      `Should the rule differ for a private person and a public figure? Where exactly would you draw the line?`
+    ]
+  }
+  ]
+}
+];
+
+/* ============================================================
+   2. STORAGE & STATE
+   ============================================================ */
+const P_KEY = "thinkbridge.work.v1";
+const S_KEY = "thinkbridge.settings.v1";
+const STEPS = [ {n:1,l:"Read"}, {n:2,l:"Stand"}, {n:3,l:"Write"}, {n:4,l:"Reflect"} ];
+
+function readStore(key, fallback){
+  try{
+    const raw = localStorage.getItem(key);
+    if(!raw) return fallback;
+    const v = JSON.parse(raw);
+    return (v && typeof v === "object") ? v : fallback;
+  }catch(e){ return fallback; }
+}
+function writeStore(key, val){
+  try{ localStorage.setItem(key, JSON.stringify(val)); return true; }
+  catch(e){ return false; }
+}
+
+const storedWork = readStore(P_KEY, null);
+let WORK = (storedWork && storedWork.answers) ? storedWork : { v:1, answers:{}, last:null };
+
+const storedSet = readStore(S_KEY, null);
+let SET = Object.assign({ rate:0.92, voice:"", key:"", model:"" }, storedSet || {});
+
+let saveTimer = null;
+function saveWork(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function(){ writeStore(P_KEY, WORK); }, 220);
+}
+function saveSettings(){ writeStore(S_KEY, SET); }
+
+function answerFor(id){
+  if(!WORK.answers[id]){
+    WORK.answers[id] = { stance:null, why:"", text:"", checks:[false,false,false], revealed:false, done:false, max:1, at:0 };
+  }
+  const a = WORK.answers[id];
+  if(!Array.isArray(a.checks) || a.checks.length !== 3) a.checks = [false,false,false];
+  if(typeof a.max !== "number") a.max = 1;
+  return a;
+}
+function statusOf(lessonId){
+  const a = WORK.answers[lessonId];
+  if(!a) return "new";
+  if(a.done) return "done";
+  if(a.stance !== null && a.stance !== undefined) return "started";
+  if(a.text && a.text.trim()) return "started";
+  return "new";
+}
+function doneInTrack(track){
+  return track.lessons.filter(function(l){ return statusOf(l.id) === "done"; }).length;
+}
+function totalDone(){
+  return TRACKS.reduce(function(sum,t){ return sum + doneInTrack(t); }, 0);
+}
+
+/* ============================================================
+   3. UTILITIES
+   ============================================================ */
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function wordCount(t){
+  const s = String(t || "").trim();
+  return s ? s.split(/\s+/).length : 0;
+}
+function icon(name){
+  const S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">';
+  if(name === "arrow") return S + '<path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  if(name === "back") return S + '<path d="M20 12H5M11 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  if(name === "check") return S + '<path d="M4.5 12.5l4.5 4.5L19.5 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  if(name === "speaker") return S + '<path d="M4 9.5h3.2L12 5.5v13L7.2 14.5H4z" stroke-linejoin="round"/><path d="M16 9c1.4 1.7 1.4 4.3 0 6M18.6 6.6c2.5 3 2.5 7.8 0 10.8" stroke-linecap="round"/></svg>';
+  if(name === "stop") return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.2"/></svg>';
+  if(name === "spark") return S + '<path d="M12 3.5l1.7 4.8 4.8 1.7-4.8 1.7L12 16.5l-1.7-4.8L5.5 10l4.8-1.7z" stroke-linejoin="round"/></svg>';
+  return "";
+}
+function sceneText(lesson){
+  return lesson.scene.join("\n\n") + "\n\n" + lesson.stancePrompt;
+}
+
+/* ============================================================
+   4. READ-ALOUD
+   ============================================================ */
+const synth = ("speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function") ? window.speechSynthesis : null;
+const TTS = { speaking:false, token:0, btn:null };
+
+function voices(){
+  try{ return synth ? synth.getVoices() : []; }catch(e){ return []; }
+}
+function pickVoice(){
+  const list = voices();
+  if(!list.length) return null;
+  if(SET.voice){
+    const found = list.filter(function(v){ return v.voiceURI === SET.voice; })[0];
+    if(found) return found;
+  }
+  const en = list.filter(function(v){ return /^en[-_]?/i.test(v.lang); });
+  if(!en.length) return null;
+  const prefs = [/Google US English/i, /Samantha/i, /Microsoft (Aria|Jenny|Zira)/i, /Karen/i, /Daniel/i, /English/i];
+  for(let i=0;i<prefs.length;i++){
+    const m = en.filter(function(v){ return prefs[i].test(v.name); })[0];
+    if(m) return m;
+  }
+  const us = en.filter(function(v){ return /en[-_]US/i.test(v.lang); })[0];
+  return us || en[0];
+}
+function chunkText(text, max){
+  max = max || 180;
+  const clean = String(text || "").replace(/\s+/g," ").trim();
+  const sentences = clean.match(/[^.!?…]+[.!?…]*/g) || [clean];
+  const out = [];
+  let buf = "";
+  sentences.forEach(function(s){
+    s = s.trim();
+    if(!s) return;
+    if((buf + " " + s).trim().length > max && buf){ out.push(buf); buf = s; }
+    else { buf = (buf ? buf + " " : "") + s; }
+  });
+  if(buf) out.push(buf);
+  return out;
+}
+function setListen(btn, on){
+  if(!btn || !btn.isConnected) return;
+  btn.classList.toggle("is-speaking", on);
+  const lab = btn.querySelector(".listen-label");
+  if(lab) lab.textContent = on ? "Stop reading" : (btn.dataset.idle || "Listen");
+  btn.setAttribute("aria-label", on ? "Stop reading aloud" : (btn.dataset.idle || "Listen"));
+}
+function stopSpeak(){
+  TTS.token++;
+  TTS.speaking = false;
+  if(synth){ try{ synth.cancel(); }catch(e){} }
+  const btn = TTS.btn;
+  TTS.btn = null;
+  if(btn) setListen(btn, false);
+  document.querySelectorAll(".is-speaking").forEach(function(b){ setListen(b,false); });
+}
+function speak(text, btn){
+  if(!synth){ return; }
+  stopSpeak();
+  const parts = chunkText(text);
+  if(!parts.length) return;
+  const voice = pickVoice();
+  const myToken = TTS.token;
+  TTS.speaking = true;
+  TTS.btn = btn || null;
+  if(btn) setListen(btn, true);
+  let i = 0;
+  let failed = false;
+  function noteFailure(){
+    if(!btn) return;
+    const bar = btn.closest(".readbar");
+    const hint = bar && bar.querySelector(".readhint");
+    if(hint) hint.textContent = "Read-aloud is not available right now — read at your own pace.";
+  }
+  function finish(){
+    if(myToken !== TTS.token) return;
+    TTS.speaking = false;
+    if(TTS.btn) setListen(TTS.btn, false);
+    TTS.btn = null;
+    if(failed) noteFailure();
+  }
+  function next(){
+    if(myToken !== TTS.token){ return; }
+    if(i >= parts.length){ finish(); return; }
+    const u = new SpeechSynthesisUtterance(parts[i++]);
+    u.lang = "en-US";
+    if(voice) u.voice = voice;
+    u.rate = Math.max(0.6, Math.min(1.4, Number(SET.rate) || 0.92));
+    u.pitch = 1; u.volume = 1;
+    u.onend = function(){ next(); };
+    u.onerror = function(ev){
+      if(ev && (ev.error === "interrupted" || ev.error === "canceled")) return;
+      failed = true;
+      finish();
+    };
+    try{ synth.speak(u); }catch(e){ finish(); }
+  }
+  // Chrome needs a breath between cancel() and speak(), or the first chunk is dropped.
+  setTimeout(function(){
+    if(myToken !== TTS.token){ finish(); return; }
+    next();
+  }, 45);
+}
+if(synth){
+  // Warm the voice list on some browsers.
+  try{ synth.getVoices(); }catch(e){}
+  if(typeof synth.onvoiceschanged !== "undefined"){
+    synth.addEventListener("voiceschanged", function(){
+      if(drawerOpen()) fillVoices();
+    });
+  }
+}
+function speechSupported(){ return !!synth; }
+
+/* ============================================================
+   5. ROUTER
+   ============================================================ */
+const mainEl = document.getElementById("main");
+let CUR = { view:"home", track:null, lesson:null, step:1 };
+
+function go(hash){
+  if(location.hash === hash){ route(); }
+  else location.hash = hash;
+}
+function parseRoute(){
+  const raw = String(location.hash || "").replace(/^#\/?/, "");
+  const bits = raw.split("/").filter(Boolean);
+  const track = TRACKS.filter(function(t){ return t.id === bits[0]; })[0] || null;
+  if(!track) return { view:"home", track:null, lesson:null, step:1 };
+  if(bits.length < 2) return { view:"track", track:track, lesson:null, step:1 };
+  const lesson = track.lessons.filter(function(l){ return l.id === bits[1]; })[0] || null;
+  if(!lesson) return { view:"track", track:track, lesson:null, step:1 };
+  const asked = parseInt(bits[2], 10);
+  return { view:"lesson", track:track, lesson:lesson, step: isNaN(asked) ? 1 : asked };
+}
+
+function route(){
+  stopSpeak();
+  const r = parseRoute();
+  if(r.view === "home") return renderHome();
+  if(r.view === "track") return renderTrack(r.track);
+  return renderLesson(r.track, r.lesson, r.step);
+}
+window.addEventListener("hashchange", route);
+
+function afterRender(focusEl){
+  window.scrollTo(0,0);
+  const el = focusEl || mainEl.querySelector("h1");
+  if(el && el.focus){
+    if(!el.hasAttribute("tabindex")) el.setAttribute("tabindex","-1");
+    try{ el.focus({preventScroll:true}); }catch(e){ el.focus(); }
+  }
+}
+
+/* ============================================================
+   6. VIEW: HOME
+   ============================================================ */
+function renderHome(){
+  CUR = { view:"home", track:null, lesson:null, step:1 };
+  document.title = "ThinkBridge · A Thinking Seminar";
+  const done = totalDone();
+  const total = TRACKS.reduce(function(s,t){ return s + t.lessons.length; }, 0);
+  const last = WORK.last && TRACKS.filter(function(t){ return t.id === WORK.last.track; })[0];
+
+  const rooms = TRACKS.map(function(t){
+    const d = doneInTrack(t);
+    const dots = t.lessons.map(function(l,i){
+      return '<span class="dot' + (statusOf(l.id) === "done" ? " on" : "") + '"></span>';
+    }).join("");
+    return '' +
+      '<a class="room" href="#/' + t.id + '">' +
+        '<span class="room-num" aria-hidden="true">' + t.no + '</span>' +
+        '<span>' +
+          '<span class="room-name">' + esc(t.name) + '</span>' +
+          '<span class="room-grades">' + esc(t.grades) + ' · ' + esc(t.focus) + '</span>' +
+          '<span class="room-line">' + esc(t.line) + '</span>' +
+        '</span>' +
+        '<span class="room-end">' +
+          '<span class="dots" aria-hidden="true">' + dots + '</span>' +
+          '<span class="sr-only">' + d + ' of ' + t.lessons.length + ' explored</span>' +
+          icon("arrow") +
+        '</span>' +
+      '</a>';
+  }).join("");
+
+  const progress = done === 0
+    ? '<p class="fine" style="margin-top:28px">Your record is empty — which is a fine place to begin. Nothing is timed, and nothing is marked.</p>'
+    : '<p class="fine" style="margin-top:28px">Your record · <strong style="color:var(--forest);font-weight:600">' + done + ' of ' + total + '</strong> inquiries explored' +
+      (last ? ' · <a href="#/' + last.id + '" style="color:var(--forest);text-decoration:underline;text-underline-offset:3px">return to ' + esc(last.name) + '</a>' : '') +
+      '</p>';
+
+  mainEl.innerHTML = '' +
+  '<div class="wrap">' +
+    '<section class="hero">' +
+      '<div class="hero-grid">' +
+        '<div>' +
+          '<p class="kicker">A thinking seminar · English only · A2–C1</p>' +
+          '<h1>Think first.<br><em>Then speak.</em></h1>' +
+          '<p class="lede">Fifteen short inquiries in three rooms. Read a real dilemma, take a stance, and build the reason in your own English — however simple the sentence has to be. Then meet the question that pushes you one layer deeper.</p>' +
+        '</div>' +
+        '<div class="letter">' +
+          '<p>Welcome. This room is for thinking out loud in English, not for perfect grammar. You will read a real situation, choose where you stand, and write the reason yourself. Then I will ask one more question — the kind that makes you want to change a word or two.</p>' +
+          '<p>That pause, and that revision, is the whole skill. Bring curiosity, not perfect grammar; those are different things, and only one of them can be taught.</p>' +
+          '<p class="sign">— your teacher</p>' +
+        '</div>' +
+      '</div>' +
+    '</section>' +
+    progress +
+    '<section class="rooms" aria-label="Three rooms">' + rooms + '</section>' +
+    '<section class="how" aria-label="How an inquiry works">' +
+      '<div class="how-item"><span class="n">01</span><span class="t">Read</span><span class="d">A short situation, read aloud if you like.</span></div>' +
+      '<div class="how-item"><span class="n">02</span><span class="t">Stand</span><span class="d">Choose the position closest to your thinking.</span></div>' +
+      '<div class="how-item"><span class="n">03</span><span class="t">Write</span><span class="d">Build a reason with frames, in your own words.</span></div>' +
+      '<div class="how-item"><span class="n">04</span><span class="t">Reflect</span><span class="d">Meet the follow-up question and a model answer.</span></div>' +
+    '</section>' +
+    '<p class="fine" style="margin-top:34px;max-width:54ch">About ten minutes for a Foundation inquiry, longer in the Seminar room. Your stances and writing stay on this device — no account, no leaderboard, no marks.</p>' +
+  '</div>';
+  afterRender();
+}
+
+/* ============================================================
+   7. VIEW: TRACK
+   ============================================================ */
+function renderTrack(track){
+  CUR = { view:"track", track:track, lesson:null, step:1 };
+  document.title = track.name + " · ThinkBridge";
+  const d = doneInTrack(track);
+
+  const rows = track.lessons.map(function(l){
+    const st = statusOf(l.id);
+    let state = '<span class="inq-state"><span class="empty" aria-hidden="true"></span>Begin</span>';
+    if(st === "done") state = '<span class="inq-state done">' + icon("check") + 'Explored</span>';
+    else if(st === "started") state = '<span class="inq-state" style="color:var(--clay)">Continue</span>';
+    return '' +
+      '<a class="inq" href="#/' + track.id + '/' + l.id + '">' +
+        '<span class="inq-num" aria-hidden="true">' + l.n + '</span>' +
+        '<span>' +
+          '<span class="inq-title">' + esc(l.title) + '</span>' +
+          '<span class="inq-q">' + esc(l.concept) + ' · ' + esc(l.question) + '</span>' +
+        '</span>' +
+        state +
+      '</a>';
+  }).join("");
+
+  mainEl.innerHTML = '' +
+  '<div class="wrap">' +
+    '<a class="back" href="#/">' + icon("back") + 'All rooms</a>' +
+    '<header class="track-head">' +
+      '<p class="kicker">Room ' + track.no + ' · ' + esc(track.grades) + ' English</p>' +
+      '<h1>' + esc(track.name) + '</h1>' +
+      '<p class="track-brief">' + esc(track.brief) + '</p>' +
+      '<div class="track-meta">' +
+        '<span>' + track.lessons.length + ' inquiries</span><span aria-hidden="true">·</span>' +
+        '<span>' + d + ' explored</span>' +
+        '<span class="dots" aria-hidden="true">' + track.lessons.map(function(l){ return '<span class="dot' + (statusOf(l.id)==="done"?" on":"") + '"></span>'; }).join("") + '</span>' +
+      '</div>' +
+    '</header>' +
+    '<section class="inquiries" aria-label="Inquiries in ' + esc(track.name) + '">' + rows + '</section>' +
+    '<p class="fine" style="margin-top:26px;max-width:54ch">Each inquiry stands alone, so you can begin anywhere. A strong answer here is usually about ' + track.wordTarget + ' words — short enough to be precise.</p>' +
+  '</div>';
+  afterRender();
+}
+
+/* ============================================================
+   8. VIEW: LESSON / STEP
+   ============================================================ */
+function stepperHTML(step, maxStep){
+  return '<nav class="stepper" aria-label="Lesson steps">' + STEPS.map(function(s){
+    let state = "locked";
+    if(s.n === step) state = "current";
+    else if(s.n < step) state = "done";
+    const reachable = s.n <= Math.max(maxStep, step);
+    return '<button class="step" data-act="goto" data-step="' + s.n + '" ' +
+      (s.n === step ? 'aria-current="step" ' : '') +
+      'data-state="' + state + '" ' +
+      (reachable ? '' : 'disabled aria-disabled="true" ') +
+      'aria-label="Step ' + s.n + ': ' + s.l + '">' +
+      '<span class="n" aria-hidden="true">' + (state === "done" ? "✓" : s.n) + '</span>' +
+      '<span class="lbl">' + s.l + '</span></button>';
+  }).join("") + '</nav>';
+}
+
+function listenBtn(src, label, extraClass){
+  if(!speechSupported()){
+    return '<span class="readhint">Read-aloud is not available in this browser — the words are all here for you.</span>';
+  }
+  return '<button class="btn btn-ghost btn-sm listen ' + (extraClass || '') + '" data-act="speak" data-src="' + src + '" data-idle="' + esc(label) + '" aria-label="' + esc(label) + '">' +
+    '<span class="ic">' + icon("speaker") + '</span><span class="listen-label">' + esc(label) + '</span></button>';
+}
+
+function renderLesson(track, lesson, askedStep){
+  const a = answerFor(lesson.id);
+  let step = Math.max(1, Math.min(4, askedStep || 1));
+  // A step can move one place ahead of what the student has already reached,
+  // so the flow always goes forwards through the thinking, never straight to the end.
+  const reached = Math.max(a.max || 1, 1);
+  if(step > reached + 1) step = Math.min(4, reached + 1);
+  a.max = Math.max(reached, step);
+  saveWork();
+
+  WORK.last = { track: track.id, lesson: lesson.id };
+  saveWork();
+
+  if(step === 4 && !a.done){ a.done = true; a.at = Date.now(); saveWork(); }
+
+  CUR = { view:"lesson", track:track, lesson:lesson, step:step };
+  document.title = lesson.title + " · " + track.name + " · ThinkBridge";
+
+  const idx = track.lessons.indexOf(lesson);
+  const nextLesson = track.lessons[idx + 1] || null;
+
+  let body = "";
+  if(step === 1) body = step1(track, lesson);
+  else if(step === 2) body = step2(track, lesson, a);
+  else if(step === 3) body = step3(track, lesson, a);
+  else body = step4(track, lesson, a, idx, nextLesson);
+
+  mainEl.innerHTML = '' +
+  '<div class="wrap"><div class="lesson">' +
+    '<a class="back" href="#/' + track.id + '">' + icon("back") + esc(track.name) + '</a>' +
+    '<header class="lesson-head">' +
+      '<p class="kicker">' + esc(track.name) + ' · Inquiry ' + lesson.n + ' · ' + esc(lesson.concept) + '</p>' +
+      '<h1>' + esc(lesson.title) + '</h1>' +
+      '<p class="big-q">' + esc(lesson.question) + '</p>' +
+    '</header>' +
+    stepperHTML(step, a.max || 1) +
+    '<div class="step-body">' + body + '</div>' +
+  '</div></div>';
+
+  afterRender(mainEl.querySelector(".step-body h2"));
+}
+
+/* ---- step 1 ---- */
+function step1(track, lesson){
+  const paras = lesson.scene.map(function(p){ return '<p>' + esc(p) + '</p>'; }).join("");
+  return '' +
+    '<h2 class="step-title">Read the situation</h2>' +
+    '<p class="step-sub">Read it once for the story, then once for the question underneath. Nothing here has an answer printed on the back.</p>' +
+    '<div class="readbar">' + listenBtn("scene", "Listen to the prompt") +
+      '<span class="readhint">Or read at your own pace — the words stay here as long as you need them.</span>' +
+    '</div>' +
+    '<div class="scene">' + paras +
+      '<p class="scene-q">' + esc(lesson.stancePrompt) + '</p>' +
+    '</div>' +
+    '<div class="step-actions">' +
+      '<button class="btn btn-primary" data-act="goto" data-step="2">Where do you stand?' + icon("arrow") + '</button>' +
+    '</div>';
+}
+
+/* ---- step 2 ---- */
+function step2(track, lesson, a){
+  const opts = lesson.stances.map(function(s, i){
+    const on = a.stance === i;
+    return '<button class="stance" role="radio" aria-checked="' + (on ? "true" : "false") + '" data-act="stance" data-i="' + i + '" tabindex="' + (on || (a.stance===null && i===0) ? "0" : "-1") + '">' +
+      '<span class="mark" aria-hidden="true"></span>' +
+      '<span><span class="stance-label">' + esc(s.label) + '</span>' +
+      '<span class="stance-note">' + esc(s.note) + '</span></span>' +
+    '</button>';
+  }).join("");
+
+  return '' +
+    '<h2 class="step-title">Where do you stand?</h2>' +
+    '<p class="step-sub">There are no wrong positions here — only positions you can defend. Choose the one closest to your thinking. You can change it later.</p>' +
+    '<div class="stances" role="radiogroup" aria-label="Positions">' + opts + '</div>' +
+    '<p class="fine" id="stanceHint" hidden style="color:var(--clay);margin-top:-12px;margin-bottom:16px">Choose the position closest to your thinking first.</p>' +
+    '<label class="field" for="why">' +
+      '<span class="field-label">In one sentence, why? <span class="muted" style="text-transform:none;letter-spacing:0;font-weight:400">— optional</span></span>' +
+      '<input class="input" id="why" type="text" maxlength="160" autocomplete="off" placeholder="A phrase is enough: because someone was left out." value="' + esc(a.why || "") + '">' +
+      '<span class="field-help">This is a note to yourself. You will build the full argument on the next step.</span>' +
+    '</label>' +
+    '<div class="step-actions">' +
+      '<button class="btn btn-ghost" data-act="goto" data-step="1">Back</button>' +
+      '<span class="spacer"></span>' +
+      '<button class="btn btn-primary" data-act="next2">Build my argument' + icon("arrow") + '</button>' +
+    '</div>';
+}
+
+/* ---- step 3 ---- */
+function step3(track, lesson, a){
+  const frames = track.frames.concat(lesson.frames || []);
+  const chips = frames.map(function(f){
+    return '<button class="frame" data-act="frame" data-frame="' + esc(f) + '">' + esc(f) + '</button>';
+  }).join("");
+  const stance = (a.stance !== null && lesson.stances[a.stance]) ? lesson.stances[a.stance].label : "";
+  const checks = [
+    ["I made a claim", "One sentence says what I think, clearly."],
+    ["I gave a reason or an example", "Something that happened, or could happen, backs it up."],
+    ["I thought about another view", "I said what someone who disagrees might say."]
+  ].map(function(c, i){
+    return '<label class="check" for="chk' + i + '">' +
+      '<input type="checkbox" id="chk' + i + '" data-check="' + i + '"' + (a.checks[i] ? " checked" : "") + '>' +
+      '<span>' + esc(c[0]) + '<small>' + esc(c[1]) + '</small></span></label>';
+  }).join("");
+
+  const words = wordCount(a.text);
+
+  return '' +
+    '<h2 class="step-title">Build your argument</h2>' +
+    '<p class="step-sub">Use a frame if it helps, then make it yours. A short, honest paragraph is worth more here than a long borrowed one.</p>' +
+    (stance ? '<p class="echo-line">You stand with: <strong>“' + esc(stance) + '”</strong> <button class="btn-quiet" data-act="goto" data-step="2" style="min-height:32px;font-size:13.5px">change</button></p>' : '') +
+    '<details class="frames-box"' + ((a.text && a.text.trim()) ? '' : ' open') + '>' +
+      '<summary>Thinking frames (' + frames.length + ') — tap a frame to start</summary>' +
+      '<div class="frames">' + chips + '</div>' +
+    '</details>' +
+    '<label class="sr-only" for="answer">Your argument</label>' +
+    '<textarea class="write" id="answer" placeholder="Start your first sentence here — one honest line is enough.">' + esc(a.text || "") + '</textarea>' +
+    '<div class="counts"><span id="wc">' + (words ? words + (words === 1 ? " word" : " words") : "No words yet") + '</span>' +
+      '<span class="target">A strong answer here is about ' + track.wordTarget + ' words.</span></div>' +
+    '<fieldset class="rubric"><legend>Check your thinking</legend>' + checks + '</fieldset>' +
+    '<div class="step-actions">' +
+      '<button class="btn btn-ghost" data-act="goto" data-step="2">Back</button>' +
+      '<span class="spacer"></span>' +
+      '<button class="btn btn-primary" data-act="next3">One more question' + icon("arrow") + '</button>' +
+    '</div>' +
+    '<p class="fine" style="margin-top:14px">Nothing is graded. The self-check is a mirror, not a test.</p>';
+}
+
+/* ---- step 4 ---- */
+function step4(track, lesson, a, idx, nextLesson){
+  const stance = (a.stance !== null && lesson.stances[a.stance]) ? lesson.stances[a.stance] : null;
+  const push = (a.stance !== null && lesson.pushback[a.stance]) ? lesson.pushback[a.stance] : lesson.pushback[0];
+  const words = wordCount(a.text);
+  const text = (a.text || "").trim();
+  const checked = a.checks.filter(Boolean).length;
+
+  const echo = text
+    ? '<div class="echo"><span class="lab">Your argument · ' + words + (words === 1 ? " word" : " words") + '</span><p>' + esc(text) + '</p>' +
+        (stance ? '<p class="echo-stance">You stood with: “' + esc(stance.label) + '”' + (a.why ? ' · “' + esc(a.why) + '”' : '') + '</p>' : '') +
+      '</div>'
+    : '<div class="echo"><span class="lab">Your argument</span><p style="color:var(--ink-2)">You reached the question without writing. One sentence is enough to begin — go back and finish the thought.</p></div>';
+
+  const nudge = text && words < track.wordTarget
+    ? '<p class="fine" style="margin:0 0 22px">You wrote ' + words + ' ' + (words === 1 ? "word" : "words") + '. If you want, add one example or one objection — that is usually where an argument finds its weight.</p>'
+    : '';
+
+  const model = a.revealed
+    ? '<div class="model" id="modelBlock" tabindex="-1"><span class="lab">One strong way to think about it</span><p>' + esc(lesson.model) + '</p>' +
+      '<p class="note">This is not the answer. It is a model to compare with yours — notice where it agrees with you, and where it does something your paragraph does not.</p></div>'
+    : '<div class="tool-row" style="margin-top:6px">' +
+        '<button class="btn btn-ghost" data-act="reveal">Show a model answer</button>' +
+      '</div>' +
+      '<p class="fine" style="margin:-14px 0 24px">Sit with the question for a moment first. A model is more useful after you have already tried.</p>';
+
+  const moves = lesson.moves.map(function(m){ return '<li>' + esc(m) + '</li>'; }).join("");
+  const ext = lesson.extend.map(function(m){ return '<li>' + esc(m) + '</li>'; }).join("");
+
+  const ai = SET.key
+    ? '<section class="ai" aria-label="Live AI teacher">' +
+        '<div class="ai-head"><h3>Live AI Teacher</h3><span class="badge">your key · optional</span></div>' +
+        '<p class="small">Ask a live follow-up about your own answer. Your writing is sent to Google Gemini with the key you saved in Settings.</p>' +
+        '<button class="btn btn-ghost btn-sm" data-act="askai" id="aiBtn">' + icon("spark") + 'Ask for a live follow-up</button>' +
+        '<div class="ai-out empty" id="aiOut" aria-live="polite"></div>' +
+        '<p class="ai-note">Optional. Everything above works without it.</p>' +
+      '</section>'
+    : '<p class="fine" style="margin-top:28px">Live AI follow-up is off. If you ever want it, add your own Gemini key in Settings — every lesson here is complete without one.</p>';
+
+  const d = doneInTrack(track);
+  const nextLabel = nextLesson ? 'Next: ' + nextLesson.title : 'Back to the room';
+
+  return '' +
+    '<p class="kicker plain">One layer deeper</p>' +
+    '<h2 class="step-title">The question I would ask you next</h2>' +
+    '<div class="pushback-wrap">' +
+      '<blockquote class="pushback">' + esc(push) + '</blockquote>' +
+      '<div class="tool-row">' + listenBtn("pushback", "Listen", "") + '</div>' +
+    '</div>' +
+    echo + nudge +
+    '<div style="margin-top:26px">' +
+      '<p class="kicker plain" style="margin-bottom:14px">Compare</p>' + model +
+    '</div>' +
+    '<section class="moves"><h3>What this inquiry trains</h3><ul>' + moves + '</ul></section>' +
+    '<section class="extend"><h3>Keep thinking</h3><ol>' + ext + '</ol></section>' +
+    ai +
+    '<div class="endnav">' +
+      '<button class="btn btn-ghost" data-act="goto" data-step="3">Revise my answer</button>' +
+      (nextLesson
+        ? '<button class="btn btn-primary" data-act="nextlesson">' + esc(nextLabel) + icon("arrow") + '</button>'
+        : '<button class="btn btn-primary" data-act="backtotrack">' + esc(nextLabel) + icon("arrow") + '</button>') +
+    '</div>' +
+    '<p class="record">Explored · <strong>' + d + ' of ' + track.lessons.length + '</strong> in ' + esc(track.name) + ' · saved on this device' +
+      (checked ? ' · self-check ' + checked + '/3' : '') + '</p>';
+}
+
+/* ============================================================
+   9. INTERACTIONS
+   ============================================================ */
+function selectStance(i){
+  if(CUR.view !== "lesson" || !CUR.lesson) return;
+  const a = answerFor(CUR.lesson.id);
+  a.stance = i;
+  saveWork();
+  const btns = mainEl.querySelectorAll(".stance");
+  Array.prototype.forEach.call(btns, function(b, idx){
+    const on = idx === i;
+    b.setAttribute("aria-checked", on ? "true" : "false");
+    b.tabIndex = on ? 0 : -1;
+  });
+  const hint = document.getElementById("stanceHint");
+  if(hint) hint.hidden = true;
+}
+
+function insertFrame(text){
+  const ta = document.getElementById("answer");
+  if(!ta) return;
+  const start = (typeof ta.selectionStart === "number") ? ta.selectionStart : ta.value.length;
+  const end = (typeof ta.selectionEnd === "number") ? ta.selectionEnd : ta.value.length;
+  const before = ta.value.slice(0, start);
+  const after = ta.value.slice(end);
+  const glue = (before && !/\s$/.test(before)) ? " " : "";
+  const addition = glue + text;
+  ta.value = before + addition + after;
+  const caret = (before + addition).length;
+  ta.focus();
+  // Put the caret on the first blank so the student can type straight in.
+  const blank = ta.value.indexOf("___", Math.max(0, start));
+  if(blank >= 0){ ta.setSelectionRange(blank, blank + 3); }
+  else { ta.setSelectionRange(caret, caret); }
+  ta.dispatchEvent(new Event("input", { bubbles:true }));
+}
+
+function updateCount(){
+  const ta = document.getElementById("answer");
+  const el = document.getElementById("wc");
+  if(!ta || !el) return;
+  const n = wordCount(ta.value);
+  el.textContent = n ? n + (n === 1 ? " word" : " words") : "No words yet";
+}
+
+mainEl.addEventListener("click", function(e){
+  const el = e.target.closest("[data-act]");
+  if(!el || el.disabled) return;
+  const act = el.dataset.act;
+
+  if(act === "goto"){
+    if(CUR.view !== "lesson" || !CUR.track || !CUR.lesson) return;
+    const target = parseInt(el.dataset.step, 10) || 1;
+    stopSpeak();
+    go("#/" + CUR.track.id + "/" + CUR.lesson.id + "/" + target);
+    return;
+  }
+  if(act === "stance"){ selectStance(parseInt(el.dataset.i, 10)); return; }
+  if(act === "next2"){
+    const a = CUR.lesson ? answerFor(CUR.lesson.id) : null;
+    if(!a || a.stance === null || a.stance === undefined){
+      const hint = document.getElementById("stanceHint");
+      if(hint) hint.hidden = false;
+      const first = mainEl.querySelector(".stance");
+      if(first) first.focus();
+      return;
+    }
+    stopSpeak();
+    go("#/" + CUR.track.id + "/" + CUR.lesson.id + "/3");
+    return;
+  }
+  if(act === "frame"){ insertFrame(el.dataset.frame || ""); return; }
+  if(act === "next3"){
+    stopSpeak();
+    go("#/" + CUR.track.id + "/" + CUR.lesson.id + "/4");
+    return;
+  }
+  if(act === "reveal"){
+    const a = answerFor(CUR.lesson.id);
+    a.revealed = true; saveWork();
+    renderLesson(CUR.track, CUR.lesson, 4);
+    const mb = document.getElementById("modelBlock");
+    if(mb){ try{ mb.focus({preventScroll:true}); }catch(err){ mb.focus(); } }
+    return;
+  }
+  if(act === "speak"){
+    const src = el.dataset.src;
+    const text = src === "scene" ? sceneText(CUR.lesson) : (CUR.lesson.pushback[answerFor(CUR.lesson.id).stance] || CUR.lesson.pushback[0]);
+    if(TTS.speaking && TTS.btn === el){ stopSpeak(); return; }
+    speak(text, el);
+    return;
+  }
+  if(act === "nextlesson"){
+    const idx = CUR.track.lessons.indexOf(CUR.lesson);
+    const next = CUR.track.lessons[idx + 1];
+    stopSpeak();
+    if(next) go("#/" + CUR.track.id + "/" + next.id + "/1");
+    else go("#/" + CUR.track.id);
+    return;
+  }
+  if(act === "backtotrack"){ stopSpeak(); go("#/" + CUR.track.id); return; }
+  if(act === "askai"){ askAI(); return; }
+});
+
+mainEl.addEventListener("input", function(e){
+  const t = e.target;
+  if(!t || CUR.view !== "lesson" || !CUR.lesson) return;
+  const a = answerFor(CUR.lesson.id);
+  if(t.id === "why"){ a.why = t.value.slice(0,160); saveWork(); }
+  else if(t.id === "answer"){ a.text = t.value; saveWork(); updateCount(); }
+});
+
+mainEl.addEventListener("change", function(e){
+  const t = e.target;
+  if(!t || CUR.view !== "lesson" || !CUR.lesson) return;
+  if(t.dataset && typeof t.dataset.check !== "undefined"){
+    const a = answerFor(CUR.lesson.id);
+    a.checks[parseInt(t.dataset.check, 10)] = !!t.checked;
+    saveWork();
+  }
+});
+
+mainEl.addEventListener("keydown", function(e){
+  if(e.key === "Enter" && e.target && e.target.id === "why"){
+    e.preventDefault();
+    const btn = mainEl.querySelector('[data-act="next2"]');
+    if(btn) btn.click();
+    return;
+  }
+  const t = e.target;
+  if(t && t.classList && t.classList.contains("stance") && (e.key === "ArrowDown" || e.key === "ArrowRight" || e.key === "ArrowUp" || e.key === "ArrowLeft")){
+    e.preventDefault();
+    const all = Array.prototype.slice.call(mainEl.querySelectorAll(".stance"));
+    const i = all.indexOf(t);
+    if(i < 0) return;
+    const dir = (e.key === "ArrowDown" || e.key === "ArrowRight") ? 1 : -1;
+    const next = (i + dir + all.length) % all.length;
+    selectStance(next);
+    all[next].focus();
+  }
+});
+
+/* ============================================================
+   10. SETTINGS DRAWER
+   ============================================================ */
+const drawerEl = document.getElementById("drawer");
+const scrimEl = document.getElementById("scrim");
+const openBtn = document.getElementById("openSettings");
+
+function drawerOpen(){ return drawerEl.dataset.open === "true"; }
+
+function fillVoices(){
+  const sel = document.getElementById("voiceSel");
+  const state = document.getElementById("voiceState");
+  if(!sel) return;
+  const list = voices().filter(function(v){ return /^en[-_]?/i.test(v.lang); });
+  sel.innerHTML = '<option value="">Automatic (English)</option>' + list.map(function(v){
+    return '<option value="' + esc(v.voiceURI) + '">' + esc(v.name) + ' · ' + esc(v.lang) + '</option>';
+  }).join("");
+  sel.value = (SET.voice && list.some(function(v){ return v.voiceURI === SET.voice; })) ? SET.voice : "";
+  if(!state) return;
+  if(!speechSupported()){
+    state.textContent = "This browser does not offer read-aloud. Everything in the seminar still works — read at your own pace.";
+  } else if(!list.length){
+    state.textContent = "No English voices are ready yet on this device. The seminar works fine without them.";
+  } else {
+    state.textContent = list.length + (list.length === 1 ? " English voice is" : " English voices are") + " available on this device.";
+  }
+}
+
+function syncSettings(){
+  const rate = document.getElementById("rate");
+  const lab = document.querySelector('label[for="rate"] .lab');
+  if(rate) rate.value = String(SET.rate || 0.92);
+  if(lab) lab.textContent = "Pace · " + Number(SET.rate || 0.92).toFixed(2) + "×";
+  const key = document.getElementById("apiKey");
+  if(key && document.activeElement !== key) key.value = SET.key || "";
+  const ks = document.getElementById("keyState");
+  if(ks && !ks.dataset.locked){
+    ks.className = "key-state";
+    ks.textContent = SET.key ? "A key is saved in this browser. The live teacher is available at the end of each inquiry." : "No key saved. Live AI teacher is off — the built-in lessons never need one.";
+  }
+}
+
+function openDrawer(){
+  fillVoices();
+  syncSettings();
+  drawerEl.dataset.open = "true";
+  scrimEl.dataset.open = "true";
+  drawerEl.setAttribute("aria-hidden", "false");
+  openBtn.setAttribute("aria-expanded", "true");
+  document.body.style.overflow = "hidden";
+  const first = document.getElementById("closeSettings");
+  if(first) first.focus();
+}
+function closeDrawer(){
+  drawerEl.dataset.open = "false";
+  scrimEl.dataset.open = "false";
+  drawerEl.setAttribute("aria-hidden", "true");
+  openBtn.setAttribute("aria-expanded", "false");
+  document.body.style.overflow = "";
+  openBtn.focus();
+}
+
+openBtn.addEventListener("click", openDrawer);
+document.getElementById("closeSettings").addEventListener("click", closeDrawer);
+document.getElementById("footSettings").addEventListener("click", openDrawer);
+scrimEl.addEventListener("click", closeDrawer);
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && drawerOpen()) closeDrawer();
+});
+
+document.getElementById("voiceSel").addEventListener("change", function(e){
+  SET.voice = e.target.value || "";
+  saveSettings();
+});
+document.getElementById("rate").addEventListener("input", function(e){
+  SET.rate = parseFloat(e.target.value) || 0.92;
+  saveSettings();
+  const lab = document.querySelector('label[for="rate"] .lab');
+  if(lab) lab.textContent = "Pace · " + SET.rate.toFixed(2) + "×";
+});
+document.getElementById("testVoice").addEventListener("click", function(e){
+  const btn = e.currentTarget;
+  const sample = "In this room, nobody is marked wrong for thinking. Take your time, and say what you actually believe.";
+  if(TTS.speaking){ stopSpeak(); return; }
+  speak(sample, btn);
+});
+
+document.getElementById("apiKey").addEventListener("input", function(e){
+  const ks = document.getElementById("keyState");
+  if(ks){ ks.dataset.locked = ""; ks.className = "key-state"; }
+});
+document.getElementById("saveKey").addEventListener("click", function(){
+  const input = document.getElementById("apiKey");
+  const ks = document.getElementById("keyState");
+  SET.key = (input.value || "").trim();
+  saveSettings();
+  if(ks){
+    ks.dataset.locked = "1";
+    ks.className = "key-state " + (SET.key ? "ok" : "");
+    ks.textContent = SET.key ? "Saved in this browser only. It is sent only to Google's API." : "Key removed. Live AI teacher is off.";
+  }
+  if(CUR.view === "lesson" && CUR.step === 4) renderLesson(CUR.track, CUR.lesson, 4);
+});
+document.getElementById("forgetKey").addEventListener("click", function(){
+  SET.key = "";
+  saveSettings();
+  document.getElementById("apiKey").value = "";
+  const ks = document.getElementById("keyState");
+  if(ks){ ks.dataset.locked = "1"; ks.className = "key-state"; ks.textContent = "Key removed. Live AI teacher is off."; }
+  if(CUR.view === "lesson" && CUR.step === 4) renderLesson(CUR.track, CUR.lesson, 4);
+});
+document.getElementById("checkKey").addEventListener("click", async function(){
+  const ks = document.getElementById("keyState");
+  const btn = this;
+  if(!SET.key){
+    if(ks){ ks.dataset.locked = "1"; ks.className = "key-state bad"; ks.textContent = "Add a key first, then check it."; }
+    return;
+  }
+  ks.dataset.locked = "1";
+  ks.className = "key-state";
+  ks.textContent = "Checking…";
+  btn.disabled = true;
+  try{
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(SET.key));
+    const data = await r.json().catch(function(){ return null; });
+    if(r.ok && data){
+      const n = (data.models || []).length;
+      ks.className = "key-state ok";
+      ks.textContent = "The key works." + (n ? " " + n + " models are available to it." : "");
+    } else {
+      const msg = data && data.error ? data.error.message : "HTTP " + r.status;
+      ks.className = "key-state bad";
+      ks.textContent = aiErrorText(r.status, msg);
+    }
+  }catch(err){
+    ks.className = "key-state bad";
+    ks.textContent = "I could not reach Google just now. Check your connection and try again.";
+  }
+  btn.disabled = false;
+});
+
+(function(){
+  let armed = false, timer = null;
+  const btn = document.getElementById("resetAll");
+  const state = document.getElementById("resetState");
+  btn.addEventListener("click", function(){
+    if(!armed){
+      armed = true;
+      btn.textContent = "Tap again to clear everything";
+      if(state){ state.className = "key-state bad"; state.textContent = "This removes your stances and writing on this device. It cannot be undone."; }
+      timer = setTimeout(function(){
+        armed = false;
+        btn.textContent = "Clear my work on this device";
+        if(state){ state.className = "key-state"; state.textContent = ""; }
+      }, 5000);
+      return;
+    }
+    clearTimeout(timer);
+    armed = false;
+    WORK = { v:1, answers:{}, last:null };
+    try{ localStorage.removeItem(P_KEY); }catch(e){}
+    btn.textContent = "Clear my work on this device";
+    if(state){ state.className = "key-state ok"; state.textContent = "Cleared. The lesson content is still here."; }
+    if(CUR.view !== "home") go("#/");
+  });
+})();
+
+/* ============================================================
+   11. LIVE AI TEACHER (BYOK · Gemini)
+   ============================================================ */
+const AI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
+
+function aiErrorText(status, msg){
+  const m = String(msg || "").toLowerCase();
+  if(status === 400 && (m.indexOf("api key") >= 0 || m.indexOf("api_key") >= 0 || m.indexOf("key not valid") >= 0)){
+    return "That key was not accepted. It should start with AIza and have no spaces.";
+  }
+  if(status === 403) return "This key is not allowed to use the Gemini API. Check its permissions in Google AI Studio.";
+  if(status === 429) return "The key has reached its rate limit. Try again in a minute or two.";
+  if(status === 404 || m.indexOf("not found") >= 0) return "That model is not available for this key.";
+  if(status === 0) return "I could not reach Google just now. Your writing is safe — try again when you are online.";
+  return "The live teacher is unavailable right now. The lesson above works without it.";
+}
+
+function buildPrompt(track, lesson, a){
+  const stance = (a.stance !== null && lesson.stances[a.stance]) ? lesson.stances[a.stance].label : "(no stance chosen)";
+  const checks = ["claim", "reason or example", "other perspective"].filter(function(x,i){ return a.checks[i]; }).join(", ") || "none marked";
+  return [
+    "You are a warm, rigorous International School teacher of critical thinking, speaking directly to a student in " + track.grades + ".",
+    "Seminar room: " + track.name + ". Inquiry: \"" + lesson.title + "\". Central question: \"" + lesson.question + "\".",
+    "The student's chosen position: \"" + stance + "\".",
+    a.why ? "The student's one-line first reason: \"" + a.why + "\"." : "",
+    "The student's written argument: \"" + (a.text || "(nothing written)") + "\".",
+    "Their own self-check marks: " + checks + ".",
+    "Reply in English only, speaking to the student as \"you\". In under 110 words, in three short sentences or a short paragraph: (1) name one specific strength in their reasoning, using a few of their own words; (2) ask exactly one Socratic follow-up that pushes one layer deeper and can be answered in a sentence or two; (3) offer one alternative perspective they have not considered.",
+    "Do not grade. Never say correct, wrong, good job or well done. No headings, no bullet points, no lists. Do not mention that you are an AI."
+  ].filter(Boolean).join("\n");
+}
+
+async function askAI(){
+  if(!SET.key || CUR.view !== "lesson") return;
+  const btn = document.getElementById("aiBtn");
+  const out = document.getElementById("aiOut");
+  if(!btn || !out) return;
+  const a = answerFor(CUR.lesson.id);
+  const prompt = buildPrompt(CUR.track, CUR.lesson, a);
+  btn.disabled = true;
+  out.classList.remove("empty");
+  out.innerHTML = 'Thinking<span class="dots-loading" aria-hidden="true"><i></i><i></i><i></i></span>';
+  let lastStatus = 0, lastMsg = "";
+
+  for(let i = 0; i < AI_MODELS.length; i++){
+    const model = (SET.model && i === 0) ? SET.model : AI_MODELS[i];
+    try{
+      const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(SET.key), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ role: "user", parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.85, maxOutputTokens: 420, topP: 0.95 }
+        })
+      });
+      const data = await res.json().catch(function(){ return null; });
+      if(res.ok && data){
+        const text = (data.candidates || []).map(function(c){
+          return ((c.content && c.content.parts) || []).map(function(p){ return p.text || ""; }).join("");
+        }).join("\n").trim();
+        if(text){
+          out.textContent = text;
+          btn.disabled = false;
+          btn.innerHTML = "Ask again";
+          return;
+        }
+        lastStatus = res.status;
+        lastMsg = "empty response";
+      } else {
+        lastStatus = res.status;
+        lastMsg = data && data.error ? data.error.message : ("HTTP " + res.status);
+        const retryable = res.status === 404 || /not found|not supported|unsupported|does not exist/i.test(String(lastMsg));
+        if(!retryable) break;
+      }
+    }catch(err){
+      lastStatus = 0;
+      lastMsg = String(err && err.message || err);
+      break;
+    }
+  }
+
+  out.textContent = aiErrorText(lastStatus, lastMsg);
+  out.style.color = "var(--ink-2)";
+  btn.disabled = false;
+}
+
+/* ============================================================
+   12. BOOT
+   ============================================================ */
+(function boot(){
+  fillVoices();
+  if(!WORK.answers) WORK.answers = {};
+  route();
+  // Voices often arrive a moment after first paint.
+  setTimeout(function(){ if(drawerOpen()) fillVoices(); }, 900);
+})();
+</script>
+</body>
+</html>
