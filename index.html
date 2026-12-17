@@ -551,6 +551,66 @@ html[lang="ko"] .kicker{letter-spacing:.12em}
 .ladder .lt{display:block;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.4}
 .ladder .lq{display:block;font-size:14px;color:var(--ink-2);line-height:1.55;margin-top:2px}
 
+/* ---------- settings: close button, unmistakable ---------- */
+.drawer-head .drawer-close{
+  width:52px;height:52px;flex:none;border-radius:50%;
+  border:1px solid var(--rule-strong);background:var(--card);color:var(--ink);
+}
+.drawer-head .drawer-close svg{width:23px;height:23px}
+.drawer-head .drawer-close svg path{stroke-width:2.1}
+.drawer-head .drawer-close:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+/* ---------- step 3 tools: speak + practice timer ---------- */
+.wtools{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+.mic{flex:none;align-self:flex-start}
+.mic .ic,.mic .ic svg{width:17px;height:17px}
+.mic .pulse{display:none;width:7px;height:7px;border-radius:50%;background:var(--clay);flex:none}
+.mic[aria-pressed="true"]{background:var(--forest-tint);border-color:var(--forest);color:var(--forest-2)}
+.mic[aria-pressed="true"] .pulse{display:inline-block;animation:micpulse 1.4s ease-in-out infinite}
+@keyframes micpulse{0%,100%{opacity:.3;transform:scale(.78)}50%{opacity:1;transform:scale(1)}}
+.mic-note{font-size:12.5px;line-height:1.55;color:var(--ink-3);margin:0}
+.mic-note.inline{flex:1 1 220px;min-width:0;align-self:center}
+#micNote{margin:0 0 12px}
+#micNote.bad{color:var(--clay)}
+
+.ptimer{
+  flex:1 1 240px;min-width:0;border:1px solid var(--rule);border-radius:3px;
+  background:rgba(255,253,249,.62);padding:10px 13px 7px;
+  transition:border-color .4s ease,background-color .4s ease;
+}
+.ptimer-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ptimer-phase{font-size:10.5px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--forest);transition:color .4s ease}
+.ptimer-clock{font-size:13.5px;color:var(--ink-2);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.ptimer-bar{height:3px;border-radius:2px;background:var(--rule);margin:9px 0 4px;overflow:hidden}
+.ptimer-bar span{display:block;height:100%;width:0;background:var(--forest);border-radius:2px;transition:width .2s linear,background-color .5s ease}
+.ptimer[data-running="true"] .ptimer-bar span{transition:width .12s linear,background-color .5s ease}
+.ptimer[data-phase="speak"]{border-color:rgba(156,91,51,.45);background:rgba(255,250,246,.75)}
+.ptimer[data-phase="speak"] .ptimer-phase{color:var(--clay)}
+.ptimer[data-phase="speak"] .ptimer-bar span{background:var(--clay)}
+.ptimer[data-phase="done"] .ptimer-phase{color:var(--ink-3)}
+.ptimer-acts{display:flex;align-items:center;gap:4px;margin-left:-4px}
+.ptimer-acts .btn-quiet{font-size:13px;min-height:38px;padding:4px 6px;text-decoration:none;color:var(--ink-2)}
+.ptimer-acts .btn-quiet:hover{color:var(--forest)}
+
+/* ---------- step 4: gentle empty notice ---------- */
+.gentle{
+  border:1px solid var(--rule);border-left:2px solid var(--clay);border-radius:3px;
+  background:rgba(255,253,249,.72);padding:14px 16px 12px;margin:4px 0 22px;max-width:56ch;
+}
+.gentle p{font-size:14.2px;line-height:1.62;color:var(--ink-2);margin:0}
+.gentle .gentle-t{font-family:var(--serif);font-size:16.5px;line-height:1.35;color:var(--ink);margin:0 0 5px}
+.gentle .btn-quiet{margin-top:6px;font-size:13.5px;min-height:40px;padding:6px 0}
+
+/* ---------- step 4: AI off + settings ---------- */
+.ai-off{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-top:26px}
+.ai-off .fine{margin:0}
+.ai-off .btn-quiet{font-size:14px;min-height:44px;padding:8px 0 0}
+
+/* ---------- drawer: backup ---------- */
+.drawer .sub-rule{height:1px;background:var(--rule);margin:16px 0 4px}
+.drawer .backup-help{margin:10px 0 0}
+.drawer .import-undo{display:inline-block;margin-top:2px}
+
 </style>
 </head>
 <body>
@@ -569,7 +629,7 @@ html[lang="ko"] .kicker{letter-spacing:.12em}
         <button class="lang-btn" data-lang="en" aria-pressed="false"><span class="lbl-full">English</span><span class="lbl-short">EN</span></button>
       </div>
       <button class="icon-btn" id="openSettings" aria-label="Settings" aria-expanded="false" aria-controls="drawer">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M12 2.6v2.4M12 19v2.4M4.4 12H2M22 12h-2.4M5.9 5.9 7.6 7.6M16.4 16.4l1.7 1.7M18.1 5.9l-1.7 1.7M7.6 16.4l-1.7 1.7" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M19.5 14.3a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.41 1Z"/></svg>
       </button>
     </div>
   </div>
@@ -584,8 +644,8 @@ html[lang="ko"] .kicker{letter-spacing:.12em}
 <aside class="drawer" id="drawer" data-open="false" aria-hidden="true" aria-labelledby="drawerTitle">
   <div class="drawer-head">
     <h2 id="drawerTitle"></h2>
-    <button class="icon-btn" id="closeSettings" aria-label="Close settings">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+    <button class="icon-btn drawer-close" id="closeSettings" aria-label="Close settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
     </button>
   </div>
   <div class="drawer-body" id="drawerBody"></div>
@@ -1683,9 +1743,9 @@ ko: {
   heroB: "그다음 말하기",
   lede: "세 개의 방, 열다섯 개의 질문. 짧은 상황을 읽고, 내가 서 있는 자리를 고르고, 그 이유를 내 말로 씁니다. 그리고 한 겹 더 깊은 질문을 만납니다.",
   letterP1: "환영합니다. 이곳은 정답을 맞히는 방이 아니라, 생각을 꺼내 보는 방입니다. 짧은 상황을 읽고, 어디에 서 있는지 고르고, 이유를 직접 씁니다. 그다음 제가 질문을 하나 더 드립니다. 단어 하나를 바꾸고 싶어지는 그런 질문입니다. 외우실 것은 없습니다. 하실 말과, 그 이유만 있으면 됩니다.",
-  letterP2: "잠시 멈추고 다시 고쳐 쓰는 일, 그게 이 연습의 전부입니다. 완벽한 문장보다 정직한 문장을 가져오세요. 둘은 다른 것이고, 여기서 배울 수 있는 것은 하나뿐입니다.",
+  letterP2: "잠시 멈추고 다시 고쳐 쓰는 일, 그게 이 연습의 전부입니다. 완벽한 문장보다 정직한 문장이면 충분합니다. 둘은 다른 것이고, 여기서 길러지는 것은 뒤쪽입니다.",
   sign: "— 당신의 선생님",
-  recordEmpty: "아직 기록이 없습니다. 시작하기에 좋은 자리입니다. 시간을 재지 않고, 점수도 매기지 않습니다.",
+  recordEmpty: "아직 기록이 없습니다. 지금이 시작하기 좋은 때입니다. 시간을 재지 않고, 점수도 매기지 않습니다.",
   recordLine: function(done,total,lastName){
     return "한국어 기록 · " + total + "개 중 " + done + "개" +
       (lastName ? ' · <a href="#/' + lastName.id + '" style="color:var(--forest);text-decoration:underline;text-underline-offset:3px">' + lastName.name + " 이어서 하기</a>" : "");
@@ -1704,10 +1764,10 @@ ko: {
   homeFine: "기초 수업은 10분 정도, 세미나 방은 더 걸립니다. 답과 글은 이 기기에만 저장됩니다. 계정도, 순위도, 점수도 없습니다.",
   allRooms: "모든 방",
   roomWord: "방",
-  trackFine: function(w){ return "각 질문은 따로 서 있어서 어디서든 시작할 수 있습니다. 좋은 답은 대략 " + w + "단어면 충분합니다 — 짧아야 정확해집니다."; },
+  trackFine: function(track){ var r = koChars(track); return "각 질문은 따로 서 있어서 어디서든 시작할 수 있습니다. 좋은 답은 " + r[0] + "~" + r[1] + "자(공백 제외)면 충분합니다 — 짧아야 정확해집니다."; },
   steps: ["읽기","입장","쓰기","돌아보기"],
   step1Title: "상황을 읽습니다",
-  step1Sub: "이야기로 한 번, 그 아래의 질문으로 한 번 읽어 보세요. 여기에는 뒤집어 보면 답이 적혀 있지 않습니다.",
+  step1Sub: "이야기로 한 번, 그 아래의 질문으로 한 번 읽어 보세요. 정답이 정해져 있는 문제가 아닙니다.",
   listenPrompt: "선생님 목소리로 듣기",
   listen: "듣기",
   stopReading: "멈추기",
@@ -1720,19 +1780,19 @@ ko: {
   stanceHint: "먼저 내 생각과 가장 가까운 자리를 골라 주세요.",
   whyLabel: "한 문장으로, 왜인가요?",
   whyOptional: "— 선택",
-  whyPlaceholder: "한 구문이면 충분합니다: 누군가 소외됐기 때문에.",
+  whyPlaceholder: "한 마디면 충분합니다 — 누군가 소외됐기 때문입니다.",
   whyHelp: "혼자 남기는 메모입니다. 본격적인 주장은 다음 단계에서 만듭니다.",
   back: "뒤로",
   buildArg: "내 주장 만들기",
   step3Title: "내 주장을 만듭니다",
-  step3Sub: "틀이 도움이 되면 쓰고, 마지막에는 내 문장으로 바꿔 보세요. 길게 빌려온 글보다 짧고 정직한 글이 낫습니다.",
+  step3Sub: "틀이 도움이 되면 쓰고, 마지막에는 내 문장으로 바꿔 보세요. 길게 빌려 온 문장보다 짧고 정직한 문장이 낫습니다.",
   youStand: "당신의 자리:",
   change: "바꾸기",
   framesTitle: function(n){ return "생각의 틀 (" + n + ")"; },
   writePlaceholder: "첫 문장을 여기에 쓰세요 — 정직한 한 줄이면 충분합니다.",
-  noWords: "아직 쓴 단어가 없습니다",
-  words: function(n){ return n + "단어"; },
-  target: function(n){ return "여기서는 " + n + "단어 정도면 충분합니다."; },
+  noWords: "아직 쓴 글자가 없습니다",
+  words: function(n){ return n + "자"; },
+  target: function(track){ var r = koChars(track); return "여기서는 " + r[0] + "~" + r[1] + "자(공백 제외)면 충분합니다."; },
   rubricLegend: "내 생각 점검",
   rubric: [
     ["주장을 세웠다", "한 문장이 내 생각을 분명히 말합니다."],
@@ -1755,7 +1815,7 @@ ko: {
   step4Title: "제가 다음에 드릴 질문",
   yourArg: "당신의 주장",
   noAnswer: "질문까지 왔지만 아직 쓰지 않으셨네요. 한 문장이면 시작할 수 있습니다 — 돌아가서 생각을 마무리해 보세요.",
-  shortNudge: function(n){ return n + "단어를 쓰셨습니다. 예를 하나, 또는 반대 관점을 하나 더하면 주장에 무게가 생깁니다."; },
+  shortNudge: function(n){ return n + "자를 쓰셨습니다. 예를 하나, 또는 반대 관점을 하나 더하면 주장에 무게가 생깁니다."; },
   compare: "비교해 보기",
   showModel: "모범 답안 보기",
   modelLab: "이렇게 생각할 수도 있습니다",
@@ -1777,7 +1837,8 @@ ko: {
   aiButton: "실시간 피드백 받기",
   aiAgain: "다시 묻기",
   aiNote: "선택 사항입니다. 위 수업은 이것 없이도 완성됩니다.",
-  aiOff: "실시간 AI 피드백은 꺼져 있습니다. 설정에서 본인의 Gemini 키를 넣으면 사용할 수 있습니다 — 모든 수업은 키 없이도 완성됩니다.",
+  aiOff: "실시간 AI 피드백은 지금 꺼져 있습니다. 설정에서 본인의 Gemini 키를 넣으면 쓸 수 있고, 키가 없어도 모든 수업은 그대로 진행됩니다.",
+  openSettingsBtn: "설정 열기",
   revise: "내 답 고쳐 쓰기",
   backToRoom: "방으로 돌아가기",
   nextLesson: function(t){ return "다음: " + t; },
@@ -1815,7 +1876,7 @@ ko: {
   resetArmed: "한 번 더 누르면 모두 지워집니다",
   resetWarn: "이 기기의 입장과 글이 지워집니다. 되돌릴 수 없습니다.",
   resetDone: "지웠습니다. 수업 내용은 그대로 있습니다.",
-  drawerFoot: "ThinkBridge는 시험이 아니라 연습실입니다. 문 앞에 정답은 없습니다 — 설명할 수 있는 생각만 있을 뿐입니다.<br><br>한국어로 먼저 생각하고, 영어로 다시 해 보세요.",
+  drawerFoot: "ThinkBridge는 시험이 아니라 연습실입니다. 정답을 맞히러 오는 곳이 아니라, 설명할 수 있는 생각을 만드는 곳입니다.<br><br>한국어로 먼저 생각하고, 영어로 다시 해 보세요.",
   footBrand: "ThinkBridge · 호기심을 위한 사고력 세미나",
   footPrivacy: "쓰신 글은 이 브라우저에만 남습니다. 계정도, 추적도, 점수도 없습니다.",
   footLang: "한국어와 English, 언제든 바꿀 수 있습니다.",
@@ -1849,7 +1910,40 @@ ko: {
     ].filter(Boolean).join("\n");
   },
   checksNone: "없음",
-  checksJoin: ", "
+  checksJoin: ", ",
+  /* step 3: speak + timer */
+  micLabel: "말로 쓰기",
+  micListening: "듣는 중 — 누르면 멈춥니다",
+  micStopAria: "말로 쓰기 중지",
+  micDone: "말한 내용을 글로 옮겼습니다.",
+  micUnsupported: "이 브라우저에서는 말로 쓰기를 지원하지 않습니다 — 글로 써 주세요.",
+  micDenied: "마이크를 쓰려면 브라우저에서 허용해 주셔야 합니다 — 글로 써 주셔도 됩니다.",
+  micFailed: "지금은 말로 쓰기를 쓸 수 없습니다 — 글로 써 주세요.",
+  ptAria: "연습 타이머 — 30초 생각하고 1분 말하기",
+  ptThink: "생각하기 30초",
+  ptSpeak: "말하기 1분",
+  ptDone: "끝났습니다",
+  ptStart: "시작",
+  ptPause: "일시정지",
+  ptResume: "이어서",
+  ptAgain: "다시 시작",
+  ptReset: "처음으로",
+  /* step 4: empty notice */
+  emptyTitle: "아직 작성한 글이 없습니다",
+  emptyBtn: "3단계로 돌아가 쓰기",
+  /* drawer: backup */
+  backupDesc: "내보내면 이 브라우저의 기록이 JSON 파일 하나로 저장됩니다. 다른 기기나 브라우저에서 가져오면 쓰던 자리 그대로 이어갈 수 있습니다. 가져오기는 지금 기록을 덮어쓰며, 바로 되돌릴 수 있습니다.",
+  exportBtn: "내보내기 (JSON)",
+  importBtn: "가져오기 (복원)",
+  exportDone: function(n){ return "기록 " + n + "개를 파일로 내보냈습니다."; },
+  exportEmpty: "내보낼 기록이 아직 없습니다.",
+  importDone: function(n){ return "기록 " + n + "개를 가져왔습니다."; },
+  importBad: "ThinkBridge 백업 파일이 아닙니다. JSON 형식을 확인해 주세요.",
+  importEmptyFile: "이 파일에는 가져올 기록이 없습니다.",
+  importReadFail: "파일을 읽지 못했습니다. 다시 시도해 주세요.",
+  importTooBig: "파일이 너무 큽니다. ThinkBridge 백업 파일을 선택해 주세요.",
+  importUndo: "가져오기 전으로 되돌리기",
+  importUndone: "가져오기 전 상태로 되돌렸습니다."
 },
 en: {
   code: "en", htmlLang: "en", ttsLang: "en-US",
@@ -1885,7 +1979,7 @@ en: {
   homeFine: "About ten minutes for a Foundation inquiry, longer in the Seminar room. Your stances and writing stay on this device — no account, no leaderboard, no marks.",
   allRooms: "All rooms",
   roomWord: "Room",
-  trackFine: function(w){ return "Each inquiry stands alone, so you can begin anywhere. A strong answer here is usually about " + w + " words — short enough to be precise."; },
+  trackFine: function(track){ return "Each inquiry stands alone, so you can begin anywhere. A strong answer here is usually about " + track.wordTarget + " words — short enough to be precise."; },
   steps: ["Read","Stand","Write","Reflect"],
   step1Title: "Read the situation",
   step1Sub: "Read it once for the story, then once for the question underneath. Nothing here has an answer printed on the back.",
@@ -1913,7 +2007,7 @@ en: {
   writePlaceholder: "Start your first sentence here — one honest line is enough.",
   noWords: "No words yet",
   words: function(n){ return n + (n === 1 ? " word" : " words"); },
-  target: function(n){ return "A strong answer here is about " + n + " words."; },
+  target: function(track){ return "A strong answer here is about " + track.wordTarget + " words."; },
   rubricLegend: "Check your thinking",
   rubric: [
     ["I made a claim", "One sentence says what I think, clearly."],
@@ -1958,7 +2052,8 @@ en: {
   aiButton: "Ask for a live follow-up",
   aiAgain: "Ask again",
   aiNote: "Optional. Everything above works without it.",
-  aiOff: "Live AI follow-up is off. If you ever want it, add your own Gemini key in Settings — every inquiry here is complete without one.",
+  aiOff: "Live AI follow-up is off right now. Add your own Gemini key in Settings to use it; every inquiry here works without one.",
+  openSettingsBtn: "Open Settings",
   revise: "Revise my answer",
   backToRoom: "Back to the room",
   nextLesson: function(t){ return "Next: " + t; },
@@ -2030,7 +2125,40 @@ en: {
     ].filter(Boolean).join("\n");
   },
   checksNone: "none",
-  checksJoin: ", "
+  checksJoin: ", ",
+  /* step 3: speak + timer */
+  micLabel: "Speak instead of typing",
+  micListening: "Listening — tap to stop",
+  micStopAria: "Stop dictating",
+  micDone: "Your words are in the box.",
+  micUnsupported: "This browser cannot take dictation — typing works just as well.",
+  micDenied: "Your browser needs permission to use the microphone — you can keep typing instead.",
+  micFailed: "Dictation is not available right now — typing works just as well.",
+  ptAria: "Practice timer — thirty seconds to think, one minute to speak",
+  ptThink: "Think · 30s",
+  ptSpeak: "Speak · 1m",
+  ptDone: "Done",
+  ptStart: "Start",
+  ptPause: "Pause",
+  ptResume: "Resume",
+  ptAgain: "Start again",
+  ptReset: "Reset",
+  /* step 4: empty notice */
+  emptyTitle: "You haven't written anything yet",
+  emptyBtn: "Go back to step 3 and write",
+  /* drawer: backup */
+  backupDesc: "Export saves everything on this browser as one JSON file. Import it on another device or browser and carry on where you stopped. Import replaces what is here now, and you can undo it straight away.",
+  exportBtn: "Export JSON",
+  importBtn: "Import JSON",
+  exportDone: function(n){ return "Exported " + n + (n === 1 ? " record" : " records") + " to a file."; },
+  exportEmpty: "There is nothing to export yet.",
+  importDone: function(n){ return "Imported " + n + (n === 1 ? " record" : " records") + "."; },
+  importBad: "That is not a ThinkBridge backup file. Check that it is JSON from here.",
+  importEmptyFile: "This file has no records to import.",
+  importReadFail: "The file could not be read. Please try again.",
+  importTooBig: "That file is too large. Choose a ThinkBridge backup file.",
+  importUndo: "Undo this import",
+  importUndone: "Back to the way it was before the import."
 }
 };
 
@@ -2114,6 +2242,25 @@ function wordCount(t){
   const s = String(t || "").trim();
   return s ? s.split(/\s+/).length : 0;
 }
+function charCount(t){
+  return String(t || "").replace(/\s/g, "").length;
+}
+/* Korean targets are counted in characters (spaces excluded); English in words. */
+const KO_CHARS = { foundation: [120, 150], intermediate: [200, 250], seminar: [300, 350] };
+function koChars(track){
+  const id = track && track.id;
+  return KO_CHARS[id] || KO_CHARS.foundation;
+}
+function lenOf(t){
+  return LANG === "ko" ? charCount(t) : wordCount(t);
+}
+function targetOf(track){
+  if(LANG === "ko"){
+    const r = koChars(track);
+    return { lo: r[0], hi: r[1], unit: "자", kind: "char" };
+  }
+  return { lo: track.wordTarget, hi: track.wordTarget, unit: "words", kind: "word" };
+}
 function icon(name){
   const S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">';
   if(name === "arrow") return S + '<path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -2121,6 +2268,7 @@ function icon(name){
   if(name === "check") return S + '<path d="M4.5 12.5l4.5 4.5L19.5 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   if(name === "speaker") return S + '<path d="M4 9.5h3.2L12 5.5v13L7.2 14.5H4z" stroke-linejoin="round"/><path d="M16 9c1.4 1.7 1.4 4.3 0 6M18.6 6.6c2.5 3 2.5 7.8 0 10.8" stroke-linecap="round"/></svg>';
   if(name === "spark") return S + '<path d="M12 3.5l1.7 4.8 4.8 1.7-4.8 1.7L12 16.5l-1.7-4.8L5.5 10l4.8-1.7z" stroke-linejoin="round"/></svg>';
+  if(name === "mic") return S + '<path d="M12 4.6a2.5 2.5 0 0 1 2.5 2.5v4.1a2.5 2.5 0 0 1-5 0V7.1A2.5 2.5 0 0 1 12 4.6Z" stroke-linejoin="round"/><path d="M6.6 11.3a5.4 5.4 0 0 0 10.8 0M12 16.7V20M9.2 20h5.6" stroke-linecap="round"/></svg>';
   return "";
 }
 function sceneText(lesson){
@@ -2284,6 +2432,8 @@ function parseRoute(){
 }
 function route(){
   stopSpeak();
+  sttStop(true);
+  ptStop();
   const r = parseRoute();
   if(r.view === "home") return renderHome();
   if(r.view === "track") return renderTrack(r.track);
@@ -2347,13 +2497,23 @@ els.langSwitch.addEventListener("click", function(e){
 });
 function setLang(lang){
   if(lang !== "ko" && lang !== "en") return;
+  const here = (CUR.view === "lesson" && CUR.track && CUR.lesson)
+    ? { track: CUR.track.id, lesson: CUR.lesson.id, step: Math.max(1, Math.min(4, CUR.step || 1)) }
+    : null;
+  /* close anything still open in the language we are leaving, before it changes */
+  stopSpeak();
+  sttStop(true);
+  ptStop();
   LANG = lang;
   SET.lang = lang;
   saveSettings();
-  stopSpeak();
   renderChrome();
-  if(CUR.view === "lesson" && CUR.track && CUR.lesson){
-    go("#/" + CUR.track.id + "/" + CUR.lesson.id + "/1");
+  if(here){
+    /* stay on the same track, lesson and step in the other language */
+    const a = answerFor(here.lesson);
+    a.max = Math.max(a.max || 1, here.step);
+    saveWork();
+    go("#/" + here.track + "/" + here.lesson + "/" + here.step);
   } else {
     route();
   }
@@ -2362,6 +2522,7 @@ function setLang(lang){
 /* ---- drawer ---- */
 let KEYMSG = null;
 let RESET = { armed:false, msg:"", cls:"", timer:null };
+let IMPORT = { msg:"", cls:"", undo:null };
 function drawerOpen(){ return els.drawer.dataset.open === "true"; }
 
 function keyState(){
@@ -2409,6 +2570,15 @@ function renderDrawer(){
   '<section>' +
     '<h3>' + esc(T.workH3) + '</h3>' +
     '<p class="fine">' + esc(T.workDesc) + '</p>' +
+    '<div class="row" style="margin-top:2px">' +
+      '<button class="btn btn-ghost btn-sm" data-act="exportJson">' + esc(T.exportBtn) + '</button>' +
+      '<button class="btn btn-ghost btn-sm" data-act="importJson">' + esc(T.importBtn) + '</button>' +
+    '</div>' +
+    '<input type="file" id="importFile" accept="application/json,.json" style="display:none" aria-hidden="true" tabindex="-1">' +
+    '<p class="fine backup-help">' + esc(T.backupDesc) + '</p>' +
+    '<p class="key-state ' + (IMPORT.cls || "") + '" id="importState" role="status" aria-live="polite">' + esc(IMPORT.msg) + '</p>' +
+    (IMPORT.undo ? '<button class="btn-quiet btn-sm import-undo" data-act="undoImport">' + esc(T.importUndo) + '</button>' : '') +
+    '<div class="sub-rule"></div>' +
     '<button class="btn btn-quiet btn-sm danger" data-act="resetAll">' + esc(RESET.armed ? T.resetArmed : T.resetBtn) + '</button>' +
     '<p class="key-state ' + (RESET.cls || "") + '">' + esc(RESET.msg) + '</p>' +
   '</section>' +
@@ -2446,6 +2616,7 @@ document.addEventListener("keydown", function(e){
 els.drawerBody.addEventListener("change", function(e){
   const t = e.target;
   if(t.id === "voiceSel"){ SET.voice = t.value || ""; saveSettings(); }
+  if(t.id === "importFile"){ importWork(t.files && t.files[0] ? t.files[0] : null); }
 });
 els.drawerBody.addEventListener("input", function(e){
   const t = e.target;
@@ -2508,6 +2679,22 @@ els.drawerBody.addEventListener("click", async function(e){
     renderDrawer();
     return;
   }
+  if(act === "exportJson"){ exportWork(); return; }
+  if(act === "importJson"){
+    const inp = document.getElementById("importFile");
+    if(inp){ inp.value = ""; if(inp.click) inp.click(); }
+    return;
+  }
+  if(act === "undoImport"){
+    if(!IMPORT.undo) return;
+    WORK = IMPORT.undo;
+    writeStore(P_KEY, WORK);
+    IMPORT = { msg: T.importUndone, cls: "ok", undo: null };
+    renderDrawer();
+    if(CUR.view === "lesson" && CUR.track && CUR.lesson) renderLesson(CUR.track, CUR.lesson, CUR.step);
+    else route();
+    return;
+  }
   if(act === "resetAll"){
     if(!RESET.armed){
       RESET.armed = true;
@@ -2530,6 +2717,117 @@ els.drawerBody.addEventListener("click", async function(e){
     return;
   }
 });
+
+/* ============================================================
+   5b. BACKUP — export / import the record as JSON
+   ============================================================ */
+function stamp(){
+  const d = new Date();
+  const p = function(n){ return String(n).padStart(2, "0"); };
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes());
+}
+
+function exportWork(){
+  const T = ui();
+  const answers = (WORK && WORK.answers) ? WORK.answers : {};
+  const n = Object.keys(answers).length;
+  const undo = IMPORT.undo || null;
+  if(!n){
+    IMPORT = { msg: T.exportEmpty, cls: "", undo: undo };
+    renderDrawer();
+    return;
+  }
+  const payload = {
+    app: "ThinkBridge",
+    version: 2,
+    exportedAt: new Date().toISOString(),
+    lang: LANG,
+    answers: answers,
+    last: (WORK && WORK.last) ? WORK.last : {}
+  };
+  try{
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "thinkbridge-record-" + stamp() + ".json";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ try{ a.remove(); }catch(e){} try{ URL.revokeObjectURL(url); }catch(e){} }, 4000);
+    IMPORT = { msg: T.exportDone(n), cls: "ok", undo: undo };
+  }catch(e){
+    IMPORT = { msg: T.importReadFail, cls: "bad", undo: undo };
+  }
+  renderDrawer();
+}
+
+/* Accept only a plausible ThinkBridge record; anything odd is dropped, never executed. */
+function sanitizeWork(data){
+  if(!data || typeof data !== "object" || Array.isArray(data)) return null;
+  let src = null;
+  if(data.answers && typeof data.answers === "object" && !Array.isArray(data.answers)) src = data.answers;
+  else if(data.data && data.data.answers && typeof data.data.answers === "object" && !Array.isArray(data.data.answers)) src = data.data.answers;
+  else if(data.work && data.work.answers && typeof data.work.answers === "object" && !Array.isArray(data.work.answers)) src = data.work.answers;
+  if(!src) return null;
+  const out = { v: 2, answers: {}, last: {} };
+  Object.keys(src).slice(0, 600).forEach(function(k){
+    if(!/^[A-Za-z0-9._-]{1,40}:(ko|en)$/.test(k)) return;
+    const a = src[k];
+    if(!a || typeof a !== "object" || Array.isArray(a)) return;
+    const stance = (typeof a.stance === "number" && isFinite(a.stance) && a.stance >= 0 && a.stance <= 9)
+      ? Math.floor(a.stance) : null;
+    const max = (typeof a.max === "number" && isFinite(a.max) && a.max >= 1 && a.max <= 4) ? Math.floor(a.max) : 1;
+    const at = (typeof a.at === "number" && isFinite(a.at) && a.at > 0 && a.at < 4102444800000) ? a.at : 0;
+    out.answers[k] = {
+      stance: stance,
+      why: typeof a.why === "string" ? a.why.slice(0, 160) : "",
+      text: typeof a.text === "string" ? a.text.slice(0, 20000) : "",
+      checks: Array.isArray(a.checks) ? [!!a.checks[0], !!a.checks[1], !!a.checks[2]] : [false, false, false],
+      revealed: !!a.revealed,
+      done: !!a.done,
+      max: max,
+      at: at
+    };
+  });
+  const last = (data.last && typeof data.last === "object") ? data.last : {};
+  ["ko", "en"].forEach(function(l){
+    const r = last[l];
+    if(r && typeof r.track === "string" && typeof r.lesson === "string"){
+      out.last[l] = { track: r.track.slice(0, 40), lesson: r.lesson.slice(0, 40) };
+    }
+  });
+  return out;
+}
+
+function importWork(file){
+  const T = ui();
+  if(!file) return;
+  const fail = function(msg){
+    IMPORT = { msg: msg, cls: "bad", undo: IMPORT.undo || null };
+    renderDrawer();
+  };
+  if(file.size > 4 * 1024 * 1024){ fail(T.importTooBig); return; }
+  const reader = new FileReader();
+  reader.onerror = function(){ fail(T.importReadFail); };
+  reader.onload = function(){
+    let data = null;
+    try{ data = JSON.parse(String(reader.result || "")); }
+    catch(e){ fail(T.importBad); return; }
+    const clean = sanitizeWork(data);
+    if(!clean){ fail(T.importBad); return; }
+    const n = Object.keys(clean.answers).length;
+    if(!n){ fail(T.importEmptyFile); return; }
+    const prev = WORK;
+    WORK = clean;
+    writeStore(P_KEY, WORK);
+    IMPORT = { msg: T.importDone(n), cls: "ok", undo: prev };
+    renderDrawer();
+    if(CUR.view === "lesson" && CUR.track && CUR.lesson) renderLesson(CUR.track, CUR.lesson, CUR.step);
+    else route();
+  };
+  reader.readAsText(file);
+}
 
 /* ============================================================
    6. VIEW: HOME
@@ -2635,7 +2933,7 @@ function renderTrack(track){
       '</div>' +
     '</header>' +
     '<section class="inquiries" aria-label="' + esc(track.name) + '">' + rows + '</section>' +
-    '<p class="fine" style="margin-top:26px;max-width:56ch">' + esc(T.trackFine(track.wordTarget)) + '</p>' +
+    '<p class="fine" style="margin-top:26px;max-width:56ch">' + esc(T.trackFine(track)) + '</p>' +
   '</div>';
   afterRender();
 }
@@ -2670,6 +2968,15 @@ function listenBtn(src, label, extraClass){
     '<span class="ic">' + icon("speaker") + '</span><span class="listen-label">' + esc(label) + '</span></button>';
 }
 
+function hasWork(a){
+  if(!a) return false;
+  if(a.text && String(a.text).trim()) return true;
+  if(a.revealed) return true;
+  if(typeof a.stance === "number") return true;
+  if(a.why && String(a.why).trim()) return true;
+  return false;
+}
+
 function renderLesson(track, lesson, askedStep){
   const T = ui();
   const a = answerFor(lesson.id);
@@ -2679,7 +2986,8 @@ function renderLesson(track, lesson, askedStep){
   a.max = Math.max(reached, step);
   WORK.last[LANG] = { track: track.id, lesson: lesson.id };
   saveWork();
-  if(step === 4 && !a.done){ a.done = true; a.at = Date.now(); saveWork(); }
+  /* reaching step 4 counts as explored only when there is something to look back on */
+  if(step === 4 && !a.done && hasWork(a)){ a.done = true; a.at = Date.now(); saveWork(); }
 
   CUR = { view:"lesson", track:track, lesson:lesson, step:step };
   document.title = lesson.title + " · " + track.name + " · ThinkBridge";
@@ -2706,6 +3014,7 @@ function renderLesson(track, lesson, askedStep){
   '</div></div>';
 
   afterRender(mainEl.querySelector(".step-body h2"));
+  if(step === 3){ STT.msg = ""; STT.cls = ""; ptInit(); paintMic(); }
 }
 
 /* ---- step 1 ---- */
@@ -2768,8 +3077,25 @@ function step3(track, lesson, a){
       '<input type="checkbox" id="chk' + i + '" data-check="' + i + '"' + (a.checks[i] ? " checked" : "") + '>' +
       '<span>' + esc(c[0]) + '<small>' + esc(c[1]) + '</small></span></label>';
   }).join("");
-  const words = wordCount(a.text);
+  const words = lenOf(a.text);
   const chain = T.chain.map(function(c){ return '<b>' + esc(c) + '</b>'; }).join('<i>→</i>');
+
+  const speakTool = sttSupported()
+    ? '<button class="btn btn-ghost btn-sm mic" data-act="mic" id="micBtn" aria-pressed="false" aria-label="' + esc(T.micLabel) + '">' +
+        '<span class="ic">' + icon("mic") + '</span><span class="mic-label">' + esc(T.micLabel) + '</span>' +
+        '<span class="pulse" aria-hidden="true"></span></button>'
+    : '<p class="mic-note inline">' + esc(T.micUnsupported) + '</p>';
+
+  const timer =
+    '<div class="ptimer" id="ptimer" data-phase="think" data-running="false" role="group" aria-label="' + esc(T.ptAria) + '">' +
+      '<div class="ptimer-top"><span class="ptimer-phase" id="ptPhase">' + esc(T.ptThink) + '</span>' +
+        '<span class="ptimer-clock" id="ptClock">' + esc(clockText(30)) + '</span></div>' +
+      '<div class="ptimer-bar"><span id="ptFill"></span></div>' +
+      '<div class="ptimer-acts">' +
+        '<button class="btn-quiet" data-act="pt-toggle" id="ptToggle">' + esc(T.ptStart) + '</button>' +
+        '<button class="btn-quiet" data-act="pt-reset" id="ptReset">' + esc(T.ptReset) + '</button>' +
+      '</div>' +
+    '</div>';
 
   const traps = T.traps.map(function(t){
     return '<div class="trap"><span class="n">' + esc(t[0]) + '</span><span class="q">' + esc(t[1]) + '</span><span class="tip">' + esc(t[2]) + '</span></div>';
@@ -2784,10 +3110,12 @@ function step3(track, lesson, a){
       '<summary>' + esc(T.framesTitle(frames.length)) + '</summary>' +
       '<div class="frames">' + chips + '</div>' +
     '</details>' +
+    '<div class="wtools">' + speakTool + timer + '</div>' +
+    '<p class="mic-note" id="micNote" aria-live="polite" hidden></p>' +
     '<label class="sr-only" for="answer">' + esc(T.yourArg) + '</label>' +
     '<textarea class="write" id="answer" placeholder="' + esc(T.writePlaceholder) + '">' + esc(a.text || "") + '</textarea>' +
     '<div class="counts"><span id="wc">' + (words ? esc(T.words(words)) : esc(T.noWords)) + '</span>' +
-      '<span class="target">' + esc(T.target(track.wordTarget)) + '</span></div>' +
+      '<span class="target">' + esc(T.target(track)) + '</span></div>' +
     '<fieldset class="rubric"><legend>' + esc(T.rubricLegend) + '</legend>' + checks + '</fieldset>' +
     '<details class="aux">' +
       '<summary>' + esc(T.trapsTitle) + '</summary>' +
@@ -2806,18 +3134,25 @@ function step4(track, lesson, a, nextLesson){
   const T = ui();
   const stance = (a.stance !== null && lesson.stances[a.stance]) ? lesson.stances[a.stance] : null;
   const push = (a.stance !== null && lesson.pushback[a.stance]) ? lesson.pushback[a.stance] : lesson.pushback[0];
-  const words = wordCount(a.text);
+  const len = lenOf(a.text);
   const text = (a.text || "").trim();
   const checked = a.checks.filter(Boolean).length;
 
   const echo = text
-    ? '<div class="echo"><span class="lab">' + esc(T.yourArg) + ' · ' + esc(T.words(words)) + '</span><p>' + esc(text) + '</p>' +
+    ? '<div class="echo"><span class="lab">' + esc(T.yourArg) + ' · ' + esc(T.words(len)) + '</span><p>' + esc(text) + '</p>' +
         (stance ? '<p class="echo-stance">' + esc(T.youStand) + ' “' + esc(stance.label) + '”' + (a.why ? ' · “' + esc(a.why) + '”' : '') + '</p>' : '') +
       '</div>'
-    : '<div class="echo"><span class="lab">' + esc(T.yourArg) + '</span><p style="color:var(--ink-2)">' + esc(T.noAnswer) + '</p></div>';
+    : '';
 
-  const nudge = text && words < track.wordTarget
-    ? '<p class="fine" style="margin:0 0 22px">' + esc(T.shortNudge(words)) + '</p>'
+  const gentle = text ? '' :
+    '<div class="gentle">' +
+      '<p class="gentle-t">' + esc(T.emptyTitle) + '</p>' +
+      '<p>' + esc(T.noAnswer) + '</p>' +
+      '<button class="btn-quiet" data-act="goto" data-step="3">' + esc(T.emptyBtn) + '</button>' +
+    '</div>';
+
+  const nudge = text && len < targetOf(track).hi
+    ? '<p class="fine" style="margin:0 0 22px">' + esc(T.shortNudge(len)) + '</p>'
     : '';
 
   const ladder = T.ladder.map(function(l, i){
@@ -2842,7 +3177,8 @@ function step4(track, lesson, a, nextLesson){
         '<div class="ai-out empty" id="aiOut" aria-live="polite"></div>' +
         '<p class="ai-note">' + esc(T.aiNote) + '</p>' +
       '</section>'
-    : '<p class="fine" style="margin-top:28px">' + esc(T.aiOff) + '</p>';
+    : '<div class="ai-off"><p class="fine">' + esc(T.aiOff) + '</p>' +
+        '<button class="btn-quiet" data-act="opensettings">' + esc(T.openSettingsBtn) + '</button></div>';
 
   const d = doneInTrack(track);
   const nextLabel = nextLesson ? T.nextLesson(nextLesson.title) : T.backToRoom;
@@ -2854,7 +3190,7 @@ function step4(track, lesson, a, nextLesson){
       '<blockquote class="pushback">' + esc(push) + '</blockquote>' +
       '<div class="tool-row">' + listenBtn("pushback", T.listen) + '</div>' +
     '</div>' +
-    echo + nudge +
+    echo + gentle + nudge +
     '<details class="aux">' +
       '<summary>' + esc(T.ladderTitle) + '</summary>' +
       '<div class="aux-body"><p class="aux-intro">' + esc(T.ladderNote) + '</p><ol class="ladder">' + ladder + '</ol></div>' +
@@ -2914,9 +3250,181 @@ function updateCount(){
   const ta = document.getElementById("answer");
   const el = document.getElementById("wc");
   if(!ta || !el) return;
-  const n = wordCount(ta.value);
+  const n = lenOf(ta.value);
   el.textContent = n ? ui().words(n) : ui().noWords;
 }
+
+/* ============================================================
+   9b. SPEAK INSTEAD OF TYPING (Web Speech API)
+   ============================================================ */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+const STT = { rec:null, active:false, base:null, final:"", interim:"", msg:"", cls:"" };
+
+function sttSupported(){ return !!SR; }
+
+function paintMic(msg, cls){
+  const T = ui();
+  const btn = document.getElementById("micBtn");
+  if(btn){
+    btn.setAttribute("aria-pressed", STT.active ? "true" : "false");
+    btn.setAttribute("aria-label", STT.active ? T.micStopAria : T.micLabel);
+    const lab = btn.querySelector(".mic-label");
+    if(lab) lab.textContent = STT.active ? T.micListening : T.micLabel;
+  }
+  const note = document.getElementById("micNote");
+  if(note){
+    const text = (msg !== undefined) ? msg : STT.msg;
+    const kind = (cls !== undefined) ? cls : STT.cls;
+    note.textContent = text || "";
+    note.hidden = !text;
+    note.className = "mic-note" + (kind ? " " + kind : "");
+  }
+}
+
+function sttCommit(){
+  if(CUR.view !== "lesson" || !CUR.lesson) return;
+  const ta = document.getElementById("answer");
+  if(!ta) return;
+  const fin = String(STT.final || "").replace(/\s+/g, " ").trim();
+  const itr = String(STT.interim || "").replace(/\s+/g, " ").trim();
+  let out = STT.base || "";
+  if(fin) out = out + ((out && !/\s$/.test(out)) ? " " : "") + fin;
+  if(itr) out = out + ((out && !/\s$/.test(out)) ? " " : "") + itr;
+  ta.value = out;
+  const a = answerFor(CUR.lesson.id);
+  a.text = ta.value;
+  saveWork();
+  updateCount();
+}
+
+function sttStart(){
+  if(!SR) return;
+  const ta = document.getElementById("answer");
+  if(!ta) return;
+  if(STT.active){ sttStop(); return; }
+  let rec = null;
+  try{ rec = new SR(); }
+  catch(e){ STT.msg = ui().micFailed; STT.cls = "bad"; paintMic(); return; }
+  STT.rec = rec;
+  STT.active = true;
+  STT.base = ta.value;
+  STT.final = "";
+  STT.interim = "";
+  STT.msg = "";
+  STT.cls = "";
+  rec.lang = ui().ttsLang;
+  rec.continuous = true;
+  rec.interimResults = true;
+  rec.maxAlternatives = 1;
+  rec.onresult = function(ev){
+    if(STT.rec !== rec) return;
+    let fin = "", itr = "";
+    for(let i = 0; i < ev.results.length; i++){
+      const r = ev.results[i];
+      const alt = r[0] || { transcript: "" };
+      if(r.isFinal) fin += alt.transcript; else itr += alt.transcript;
+    }
+    STT.final = fin;
+    STT.interim = itr;
+    sttCommit();
+  };
+  rec.onerror = function(ev){
+    if(STT.rec !== rec) return;
+    const code = ev && ev.error;
+    STT.msg = (code === "not-allowed" || code === "service-not-allowed" || code === "audio-capture")
+      ? ui().micDenied : ui().micFailed;
+    STT.cls = "bad";
+    STT.active = false;
+    STT.rec = null;
+    STT.interim = "";
+    sttCommit();
+    paintMic();
+  };
+  rec.onend = function(){
+    if(STT.rec !== rec) return;
+    STT.active = false;
+    STT.rec = null;
+    STT.interim = "";
+    sttCommit();
+    if(!STT.msg && STT.final){ STT.msg = ui().micDone; STT.cls = ""; }
+    paintMic();
+  };
+  try{ rec.start(); }
+  catch(e){
+    STT.active = false;
+    STT.rec = null;
+    STT.msg = ui().micFailed;
+    STT.cls = "bad";
+    paintMic();
+    return;
+  }
+  paintMic();
+}
+
+function sttStop(silent){
+  const rec = STT.rec;
+  const wasDictating = (STT.base !== null);
+  STT.rec = null;
+  STT.active = false;
+  if(rec){ try{ rec.onend = null; }catch(e){} try{ rec.abort(); }catch(e){} }
+  if(wasDictating){
+    STT.interim = "";
+    sttCommit();
+    STT.base = null;
+  }
+  if(!silent){
+    if(STT.final && !STT.msg){ STT.msg = ui().micDone; STT.cls = ""; }
+    paintMic();
+  }
+}
+
+/* ============================================================
+   9c. PRACTICE TIMER — thirty seconds to think, one minute to speak
+   ============================================================ */
+const PT = { think:30, total:90, elapsed:0, running:false, t0:0, tick:null };
+
+function clockText(sec){
+  sec = Math.max(0, Math.round(sec));
+  return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+}
+function ptPhase(){ return PT.elapsed < PT.think ? "think" : (PT.elapsed < PT.total ? "speak" : "done"); }
+function ptPaint(){
+  const box = document.getElementById("ptimer");
+  if(!box) return;
+  const T = ui();
+  const ph = ptPhase();
+  box.dataset.phase = ph;
+  box.dataset.running = PT.running ? "true" : "false";
+  const phaseEl = document.getElementById("ptPhase");
+  if(phaseEl) phaseEl.textContent = ph === "think" ? T.ptThink : (ph === "speak" ? T.ptSpeak : T.ptDone);
+  const clockEl = document.getElementById("ptClock");
+  if(clockEl) clockEl.textContent = clockText(ph === "think" ? PT.think - PT.elapsed : (ph === "speak" ? PT.total - PT.elapsed : 0));
+  const fill = document.getElementById("ptFill");
+  if(fill) fill.style.width = Math.min(100, (PT.elapsed / PT.total) * 100).toFixed(2) + "%";
+  const btn = document.getElementById("ptToggle");
+  if(btn){
+    btn.textContent = PT.running ? T.ptPause
+      : (PT.elapsed < 0.4 ? T.ptStart : (ph === "done" ? T.ptAgain : T.ptResume));
+  }
+}
+function ptStart(){
+  if(PT.elapsed >= PT.total) PT.elapsed = 0;
+  PT.running = true;
+  PT.t0 = Date.now() - PT.elapsed * 1000;
+  clearInterval(PT.tick);
+  PT.tick = setInterval(ptTick, 100);
+  ptPaint();
+}
+function ptPause(){ PT.running = false; clearInterval(PT.tick); PT.tick = null; ptPaint(); }
+function ptReset(){ clearInterval(PT.tick); PT.tick = null; PT.running = false; PT.elapsed = 0; ptPaint(); }
+function ptStop(){ clearInterval(PT.tick); PT.tick = null; PT.running = false; }
+function ptInit(){ clearInterval(PT.tick); PT.tick = null; PT.running = false; PT.elapsed = 0; ptPaint(); }
+function ptTick(){
+  PT.elapsed = Math.min(PT.total, (Date.now() - PT.t0) / 1000);
+  if(PT.elapsed >= PT.total){ PT.running = false; clearInterval(PT.tick); PT.tick = null; }
+  ptPaint();
+}
+function ptToggle(){ if(PT.running) ptPause(); else ptStart(); }
 
 mainEl.addEventListener("click", function(e){
   const el = e.target.closest("[data-act]");
@@ -2970,6 +3478,10 @@ mainEl.addEventListener("click", function(e){
   }
   if(act === "backtotrack"){ stopSpeak(); go("#/" + CUR.track.id); return; }
   if(act === "askai"){ askAI(); return; }
+  if(act === "opensettings"){ openDrawer(); return; }
+  if(act === "mic"){ sttStart(); return; }
+  if(act === "pt-toggle"){ ptToggle(); return; }
+  if(act === "pt-reset"){ ptReset(); return; }
 });
 
 mainEl.addEventListener("input", function(e){
